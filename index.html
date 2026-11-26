@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All In ONE | Pakistan's Jobs, Notes, Books, Past Papers &amp; Quiz Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    *:focus-visible {
+      outline: 3px solid #10b981;
+      outline-offset: 2px;
+    }
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .hc-card {
+      background-color: #0a0a0a !important;
+      border-color: #facc15 !important;
+      color: #ffffff !important;
+    }
+    .vip-shimmer {
+      background: linear-gradient(110deg, #b45309 8%, #f59e0b 18%, #b45309 33%);
+      background-size: 200% 100%;
+      animation: shine 3.2s linear infinite;
+    }
+    @keyframes shine {
+      to {
+        background-position-x: -200%;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-xl focus:font-bold">
+    Skip to main content
+  </a>
+
+  <!-- OWNER-ONLY ADMIN BAR (Hidden from students until logged in with password) -->
+  <div id="owner-admin-bar" class="hidden bg-emerald-950 text-emerald-100 border-b border-emerald-700/60 px-4 py-2.5 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-extrabold tracking-wide uppercase text-emerald-300">Owner Admin Session</span>
+        <span id="admin-cloud-status-pill" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-bold">Cloud: Disconnected</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openAdminStudio('upload-material')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+          + Upload Material / Quiz
+        </button>
+        <button type="button" onclick="openAdminStudio('ad-campaigns')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold transition">
+          📢 Ads
+        </button>
+        <button type="button" onclick="openAdminStudio('cloud-sync')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold transition">
+          ☁️ Cloud Sync
+        </button>
+        <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white font-bold transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP ACCESSIBILITY & STUDENT ACCESS BAR -->
+  <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="font-medium">Pakistan's Jobs, Notes, Books, PDFs, Past Papers &amp; Quizzes</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700" role="group" aria-label="Font size controls">
+          <button type="button" onclick="adjustFontSize(-0.08)" class="px-2 py-1 hover:bg-slate-700 rounded-md font-bold" aria-label="Decrease text size">A-</button>
+          <button type="button" onclick="resetFontSize()" class="px-2 py-1 hover:bg-slate-700 rounded-md text-[11px]" aria-label="Default text size">A</button>
+          <button type="button" onclick="adjustFontSize(0.08)" class="px-2 py-1 hover:bg-slate-700 rounded-md font-bold" aria-label="Increase text size">A+</button>
+        </div>
+
+        <button type="button" onclick="toggleHighContrast()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold transition" aria-label="Toggle high contrast">
+          👁️ Contrast
+        </button>
+
+        <button type="button" onclick="toggleDarkMode()" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition" aria-label="Toggle dark mode">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <button type="button" onclick="openPaymentModal(null)" class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 font-bold transition">
+          <span>🔑</span>
+          <span id="header-access-badge">Paid Pass: Locked</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CLEAN STUDENT HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Secret 5-tap admin trigger) -->
+      <div onclick="handleLogoSecretTap()" role="button" tabindex="0" onkeydown="if(event.key==='Enter') resetAllFilters()" class="flex items-center gap-3 cursor-pointer select-none group" title="All In ONE Portal">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow-md group-hover:scale-105 transition">
+          A1
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              All In <span class="text-emerald-600 dark:text-emerald-400">ONE</span>
+            </span>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 rounded-full">
+              Test &amp; Job Hub
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+            Job Ads • Notes • Books • PDFs • Past Papers • Quizzes
+          </p>
+        </div>
+      </div>
+
+      <!-- Student Quick Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Resource shortcuts">
+        <button type="button" onclick="quickFilterType('ALL')" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">All Blocks</button>
+        <button type="button" onclick="quickFilterType('Job Ad')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">📢 Job Ads</button>
+        <button type="button" onclick="quickFilterType('Notes')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">📝 Notes</button>
+        <button type="button" onclick="quickFilterType('Book')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">📚 Books</button>
+        <button type="button" onclick="quickFilterType('Past Paper')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🗂️ Past Papers</button>
+        <button type="button" onclick="quickFilterType('Quiz')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🧠 Quizzes</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openPaymentModal(null)" class="px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white vip-shimmer shadow hover:opacity-95 transition flex items-center gap-1.5">
+          <span>🔑</span>
+          <span id="nav-access-btn-text">Paid Access</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE TOP BANNER AD SLOT (Only rendered when active Top Banner Ad is running & student hasn't unlocked ad-free) -->
+  <div id="top-ad-banner-container" class="hidden bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 px-4 py-3"></div>
+
+  <!-- HERO & SEARCH SECTION -->
+  <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white py-9 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-4">
+        <span>🇵🇰</span>
+        <span>FPSC • PPSC • SPSC • BPSC • SIBA • NTS • STS • PTS • FIA • NCCIA • ICT Police • PST/JEST/SST</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+        All Test Material, Jobs &amp; Quizzes in <span class="text-emerald-400">One Unified Place</span>
+      </h1>
+      <p class="mt-3 text-xs sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Every Job Advertisement, Note, Book, PDF, Solved Past Paper, and Quiz displayed together in clean blocks—no sliders. Choose <strong>Ad Unlock</strong> or <strong>Paid Unlock</strong> where enabled.
+      </p>
+
+      <div class="mt-6 max-w-2xl mx-auto">
+        <label for="global-search" class="sr-only">Search materials, job ads, books, past papers, and quizzes</label>
+        <div class="flex flex-col sm:flex-row gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl shadow-xl border border-slate-700/40">
+          <div class="flex items-center flex-1 px-3">
+            <span class="text-slate-400 text-lg mr-2" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="global-search"
+              oninput="applyFilters()"
+              placeholder="Search FPSC, PPSC, SPSC, BPSC, SIBA, NTS, STS, PTS, FIA, NCCIA, ICT Police..."
+              class="w-full py-2.5 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-sm sm:text-base focus:outline-none"
+            />
+            <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-600 px-2 text-sm font-bold" aria-label="Clear search">✕</button>
+          </div>
+          <button type="button" onclick="applyFilters()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow">
+            Search All
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED CATEGORY & TYPE FILTER BAR -->
+  <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-5 px-4 sm:px-6 lg:px-8" aria-label="Category and Type Filters">
+    <div class="max-w-7xl mx-auto space-y-4">
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            1. Testing Agency / Force
+          </h2>
+          <button type="button" onclick="resetAllFilters()" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Reset All Filters
+          </button>
+        </div>
+        <div id="category-block-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2"></div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">2. Material Block Type</span>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Material type filters">
+            <button type="button" onclick="setTypeFilter('ALL')" data-type="ALL" class="type-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white dark:bg-emerald-600 transition">All Blocks</button>
+            <button type="button" onclick="setTypeFilter('Job Ad')" data-type="Job Ad" class="type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">📢 Job Ads</button>
+            <button type="button" onclick="setTypeFilter('Notes')" data-type="Notes" class="type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">📝 Notes</button>
+            <button type="button" onclick="setTypeFilter('Book')" data-type="Book" class="type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">📚 Books</button>
+            <button type="button" onclick="setTypeFilter('PDF')" data-type="PDF" class="type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">📄 PDFs</button>
+            <button type="button" onclick="setTypeFilter('Past Paper')" data-type="Past Paper" class="type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🗂️ Past Papers</button>
+            <button type="button" onclick="setTypeFilter('Quiz')" data-type="Quiz" class="type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🧠 Quizzes</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="monetization-filter" class="text-xs font-bold text-slate-500 dark:text-slate-400">Access Option:</label>
+          <select id="monetization-filter" onchange="applyFilters()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+            <option value="ALL">All Access Modes</option>
+            <option value="both">Both (Ad + Paid)</option>
+            <option value="ad_only">Sirf Ad (Ad Supported)</option>
+            <option value="paid_only">Sirf Paid (Paid Unlock)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN UNIFIED MULTI-COLUMN BLOCK GRID -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+          All Study Material, Job Ads, Books &amp; Quizzes
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          All blocks displayed together in one grid
+        </p>
+      </div>
+      <span id="results-count-badge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+        0 Blocks
+      </span>
+    </div>
+
+    <div id="unified-block-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div id="empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center">
+      <div class="text-4xl mb-3">📂</div>
+      <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">No blocks found</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+        No items match the current filter or search query. Reset filters to view all available blocks.
+      </p>
+      <button type="button" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+        Show All Blocks
+      </button>
+    </div>
+  </main>
+
+  <!-- CLEAN FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-black text-xl">
+            <span class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-sm">A1</span>
+            <span>All In <span class="text-emerald-400">ONE</span></span>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            Unified preparation hub for FPSC, PPSC, SPSC, BPSC, SIBA, NTS, STS, PTS, FIA, NCCIA, ICT Police, and PST/JEST/SST candidates.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-sm mb-3">Agencies &amp; Forces</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="selectCategory('FPSC')" class="hover:text-emerald-400">FPSC</button> •
+            <button type="button" onclick="selectCategory('PPSC')" class="hover:text-emerald-400">PPSC</button> •
+            <button type="button" onclick="selectCategory('SPSC')" class="hover:text-emerald-400">SPSC</button> •
+            <button type="button" onclick="selectCategory('BPSC')" class="hover:text-emerald-400">BPSC</button> •
+            <button type="button" onclick="selectCategory('SIBA')" class="hover:text-emerald-400">SIBA</button> •
+            <button type="button" onclick="selectCategory('NTS')" class="hover:text-emerald-400">NTS</button> •
+            <button type="button" onclick="selectCategory('STS')" class="hover:text-emerald-400">STS</button> •
+            <button type="button" onclick="selectCategory('PTS')" class="hover:text-emerald-400">PTS</button> •
+            <button type="button" onclick="selectCategory('FIA')" class="hover:text-emerald-400">FIA</button> •
+            <button type="button" onclick="selectCategory('NCCIA')" class="hover:text-emerald-400">NCCIA</button> •
+            <button type="button" onclick="selectCategory('ICT Police')" class="hover:text-emerald-400">ICT Police</button>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-sm mb-3">Access Modes</h3>
+          <p class="text-xs text-slate-400 mb-3">
+            Items marked Sirf Ad can be unlocked via sponsor ad; Paid items can be unlocked with an access pass/code.
+          </p>
+          <button type="button" onclick="openPaymentModal(null)" class="px-4 py-2 rounded-xl vip-shimmer text-white text-xs font-extrabold shadow">
+            🔑 Paid Access &amp; Pass Code
+          </button>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
+        © All In ONE Portal.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SPONSORED AD UNLOCK GATE                                     -->
+  <!-- ===================================================================== -->
+  <div id="ad-gate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ad-gate-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-amber-500 text-slate-950 rounded">Sponsored Ad</span>
+          <h3 id="ad-gate-title" class="text-sm font-extrabold">Ad Unlock Gate</h3>
+        </div>
+        <button type="button" onclick="closeAdGate()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div id="ad-gate-creative" class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700"></div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl text-center space-y-3">
+          <p id="ad-gate-status-text" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+            Please wait <span id="ad-countdown-num" class="text-emerald-600 font-black text-base">5</span>s to continue...
+          </p>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="ad-countdown-bar" class="h-full bg-emerald-600 transition-all duration-1000" style="width: 0%"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <button type="button" id="ad-gate-proceed-btn" disabled onclick="completeAdGateUnlock()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 disabled:bg-slate-400 text-white font-extrabold text-xs sm:text-sm transition">
+              Wait 5s...
+            </button>
+            <button type="button" id="ad-gate-paid-btn" onclick="handleAdGatePaidSwitch()" class="hidden py-2.5 px-4 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 font-bold text-xs transition">
+              🔑 Use Paid Option Instead
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: MATERIAL VIEWER                                              -->
+  <!-- ===================================================================== -->
+  <div id="viewer-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 sticky top-0 bg-white dark:bg-slate-900 z-10">
+        <div>
+          <div id="viewer-badges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+          <h3 id="viewer-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">Title</h3>
+        </div>
+        <button type="button" onclick="closeModal('viewer-modal')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300 font-bold" aria-label="Close">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div id="viewer-meta" class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl text-xs"></div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Content / Details</h4>
+          <div id="viewer-body" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/70 dark:border-slate-700/70"></div>
+        </div>
+
+        <div id="viewer-actions" class="flex flex-col sm:flex-row items-center gap-3 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: INTERACTIVE MCQ QUIZ RUNNER                                  -->
+  <!-- ===================================================================== -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 sticky top-0 bg-white dark:bg-slate-900 z-10">
+        <div>
+          <span id="quiz-category-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">AGENCY</span>
+          <h3 id="quiz-modal-title" class="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-1">Quiz</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="quiz-timer" class="px-3 py-1.5 rounded-xl bg-slate-900 text-emerald-400 font-mono font-bold text-sm">05:00</div>
+          <button type="button" onclick="closeQuizModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300 font-bold" aria-label="Close quiz">✕</button>
+        </div>
+      </div>
+      <div id="quiz-body" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: PAID UNLOCK / PASS CODE MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto border border-amber-500/40 shadow-2xl">
+      <div class="p-5 bg-gradient-to-r from-slate-900 to-amber-950 text-white flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Paid Material Unlock</span>
+          <h3 id="payment-modal-title" class="text-xl font-black mt-0.5">🔑 Payment Details &amp; Access Code</h3>
+        </div>
+        <button type="button" onclick="closeModal('payment-modal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase text-amber-800 dark:text-amber-300">Owner Payment Instructions</span>
+            <span id="payment-item-price" class="text-lg font-black text-amber-700 dark:text-amber-400"></span>
+          </div>
+          <p id="payment-instructions-display" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="payment-trx-code" class="block text-xs font-extrabold mb-1">Enter Access Code / Payment Reference</label>
+            <input type="text" id="payment-trx-code" placeholder="Enter unlock code shared by admin..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            <p class="text-[11px] text-slate-500 mt-1">
+              Send payment to the account above and enter the unlock/access code provided by the admin (configured in Admin → Stats &amp; Payment).
+            </p>
+          </div>
+          <button type="button" onclick="verifyPaidUnlock()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+            Verify &amp; Unlock Paid Access
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: SECRET OWNER LOGIN MODAL (Password: Fayaz@110)               -->
+  <!-- ===================================================================== -->
+  <div id="secret-admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="secret-login-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-emerald-500/40 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-sm">🔐</span>
+          <h3 id="secret-login-title" class="text-lg font-black text-slate-900 dark:text-white">Owner Admin Login</h3>
+        </div>
+        <button type="button" onclick="closeModal('secret-admin-login-modal')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
+      </div>
+      <form onsubmit="handleAdminPasswordSubmit(event)" class="space-y-3">
+        <div>
+          <label for="owner-password-input" class="block text-xs font-bold mb-1">Admin Password</label>
+          <input
+            type="password"
+            id="owner-password-input"
+            required
+            autocomplete="current-password"
+            placeholder="Enter password"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none"
+          />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+          Open Admin Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: OWNER ADMIN PANEL                                            -->
+  <!-- ===================================================================== -->
+  <div id="admin-studio-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="admin-studio-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full max-h-[94vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="p-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10">
+        <div>
+          <h3 id="admin-studio-title" class="text-lg sm:text-xl font-black flex items-center gap-2">
+            <span>🛡️</span> All In ONE — Owner Admin Panel
+          </h3>
+          <p class="text-xs text-slate-400">Real Counters • Uploads &amp; Quizzes • Ad Campaigns • Firebase Cloud Sync</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Logout</button>
+          <button type="button" onclick="closeModal('admin-studio-modal')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Close ✕</button>
+        </div>
+      </div>
+
+      <!-- REAL METRICS BAR (Starts at 0; increments ONLY on real user events) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800">
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="text-[11px] font-bold text-slate-500">Real Block Opens</div>
+          <div id="stat-real-opens" class="text-xl font-black text-slate-900 dark:text-white mt-0.5">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="text-[11px] font-bold text-slate-500">Real Ad Views / Clicks</div>
+          <div id="stat-real-ad-activity" class="text-xl font-black text-emerald-600 mt-0.5">0 / 0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="text-[11px] font-bold text-slate-500">Real Ad Earnings</div>
+          <div id="stat-real-ad-earnings" class="text-xl font-black text-emerald-600 mt-0.5">Rs. 0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="text-[11px] font-bold text-slate-500">Verified Paid Unlocks</div>
+          <div id="stat-real-paid-earnings" class="text-xl font-black text-amber-600 mt-0.5">Rs. 0</div>
+        </div>
+      </div>
+
+      <!-- ADMIN TABS -->
+      <div class="px-5 pt-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+        <button type="button" onclick="switchAdminTab('upload-material')" id="admin-tab-btn-upload-material" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white">
+          + Upload Material / Quiz
+        </button>
+        <button type="button" onclick="switchAdminTab('ad-campaigns')" id="admin-tab-btn-ad-campaigns" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          📢 Ad Run / Campaigns
+        </button>
+        <button type="button" onclick="switchAdminTab('cloud-sync')" id="admin-tab-btn-cloud-sync" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          ☁️ Live Cloud Sync (Firebase)
+        </button>
+        <button type="button" onclick="switchAdminTab('manage-all')" id="admin-tab-btn-manage-all" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          ⚙️ Library, Payment &amp; Reset
+        </button>
+      </div>
+
+      <!-- TAB 1: UPLOAD MATERIAL & QUIZ -->
+      <div id="admin-panel-upload-material" class="p-5 sm:p-6 space-y-6">
+        <form onsubmit="handleSaveMaterial(event)" class="space-y-4">
+          <input type="hidden" id="edit-mat-id" value="" />
+          <div class="flex items-center justify-between">
+            <h4 id="mat-form-heading" class="text-sm font-black text-slate-900 dark:text-white">Add Material Block (Job Ad, Notes, Book, PDF, Past Paper)</h4>
+            <button type="button" id="cancel-edit-mat-btn" onclick="cancelEditMaterial()" class="hidden text-xs font-bold text-rose-600 hover:underline">Cancel Edit</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mat-title" class="block text-xs font-extrabold mb-1">Title *</label>
+              <input type="text" id="mat-title" required placeholder="Enter title..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="mat-category" class="block text-xs font-extrabold mb-1">Testing Agency / Force *</label>
+              <select id="mat-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                <option value="FPSC">FPSC</option>
+                <option value="PPSC">PPSC</option>
+                <option value="SPSC">SPSC</option>
+                <option value="BPSC">BPSC</option>
+                <option value="SIBA">SIBA</option>
+                <option value="NTS">NTS</option>
+                <option value="STS">STS</option>
+                <option value="PTS">PTS</option>
+                <option value="FIA">FIA</option>
+                <option value="NCCIA">NCCIA</option>
+                <option value="ICT Police">ICT Police</option>
+                <option value="PST / JEST / SST">PST / JEST / SST</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="mat-type" class="block text-xs font-extrabold mb-1">Block Type *</label>
+              <select id="mat-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                <option value="Job Ad">Job Ad</option>
+                <option value="Notes">Notes</option>
+                <option value="Book">Book</option>
+                <option value="PDF">PDF</option>
+                <option value="Past Paper">Past Paper</option>
+              </select>
+            </div>
+            <div>
+              <label for="mat-monetization" class="block text-xs font-extrabold mb-1 text-emerald-700 dark:text-emerald-400">Monetization Option *</label>
+              <select id="mat-monetization" onchange="toggleMaterialPriceField()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-500/60 bg-white dark:bg-slate-800 text-sm font-bold">
+                <option value="both">Both (Ad + Paid)</option>
+                <option value="ad_only">Sirf Ad</option>
+                <option value="paid_only">Sirf Paid</option>
+              </select>
+            </div>
+            <div id="mat-price-box">
+              <label for="mat-price" class="block text-xs font-extrabold mb-1">Price (PKR)</label>
+              <input type="number" id="mat-price" value="0" min="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mat-meta" class="block text-xs font-extrabold mb-1">Metadata / Details (Pages, Date, Source)</label>
+              <input type="text" id="mat-meta" placeholder="e.g. PDF • Last Date / Edition" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="mat-external-url" class="block text-xs font-extrabold mb-1">External PDF / Drive / Download Link (Optional)</label>
+              <input type="url" id="mat-external-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="mat-content" class="block text-xs font-extrabold mb-1">Full Text / Notes / Syllabus / Job Advertisement *</label>
+            <textarea id="mat-content" rows="4" required placeholder="Write or paste complete material content..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" id="save-mat-submit-btn" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+              Publish Material Block
+            </button>
+          </div>
+        </form>
+
+        <!-- Quiz Builder Form -->
+        <form onsubmit="handleUploadQuiz(event)" class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <h4 class="text-sm font-black text-slate-900 dark:text-white">Create MCQ Quiz Block</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="sm:col-span-2">
+              <label for="quiz-title-in" class="block text-xs font-extrabold mb-1">Quiz Title *</label>
+              <input type="text" id="quiz-title-in" required placeholder="Enter quiz title..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="quiz-cat-in" class="block text-xs font-extrabold mb-1">Agency *</label>
+              <select id="quiz-cat-in" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                <option value="FPSC">FPSC</option>
+                <option value="PPSC">PPSC</option>
+                <option value="SPSC">SPSC</option>
+                <option value="BPSC">BPSC</option>
+                <option value="SIBA">SIBA</option>
+                <option value="NTS">NTS</option>
+                <option value="STS">STS</option>
+                <option value="PTS">PTS</option>
+                <option value="FIA">FIA</option>
+                <option value="NCCIA">NCCIA</option>
+                <option value="ICT Police">ICT Police</option>
+                <option value="PST / JEST / SST">PST / JEST / SST</option>
+              </select>
+            </div>
+            <div>
+              <label for="quiz-monetization-in" class="block text-xs font-extrabold mb-1">Monetization *</label>
+              <select id="quiz-monetization-in" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold">
+                <option value="both">Both (Ad + Paid)</option>
+                <option value="ad_only">Sirf Ad</option>
+                <option value="paid_only">Sirf Paid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <input type="text" id="mcq-q-in" placeholder="MCQ Question..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="mcq-o0" placeholder="Option A" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input type="text" id="mcq-o1" placeholder="Option B" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input type="text" id="mcq-o2" placeholder="Option C" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input type="text" id="mcq-o3" placeholder="Option D" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="mcq-ans-in" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold">
+                <option value="0">Correct: Option A</option>
+                <option value="1">Correct: Option B</option>
+                <option value="2">Correct: Option C</option>
+                <option value="3">Correct: Option D</option>
+              </select>
+              <input type="text" id="mcq-exp-in" placeholder="Explanation (optional)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <button type="button" onclick="stageMcqItem()" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-xs font-extrabold">
+              + Stage Question (<span id="staged-mcq-count">0</span> staged)
+            </button>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow">
+              Publish Quiz Block
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: AD RUN / CAMPAIGNS -->
+      <div id="admin-panel-ad-campaigns" class="hidden p-5 sm:p-6 space-y-6">
+        <form onsubmit="handleSaveAdCampaign(event)" class="bg-amber-50/60 dark:bg-amber-950/20 border border-amber-300/60 dark:border-amber-800/50 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="ad-form-heading" class="text-sm font-black text-slate-900 dark:text-white">Create &amp; Run Ad Campaign</h4>
+            <button type="button" id="cancel-edit-ad-btn" onclick="cancelEditAd()" class="hidden text-xs font-bold text-rose-600 hover:underline">Cancel Edit</button>
+          </div>
+          <input type="hidden" id="edit-ad-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="ad-title-in" class="block text-xs font-extrabold mb-1">Ad Title *</label>
+              <input type="text" id="ad-title-in" required placeholder="Ad headline..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="ad-sponsor-in" class="block text-xs font-extrabold mb-1">Sponsor Name *</label>
+              <input type="text" id="ad-sponsor-in" required placeholder="Sponsor / Advertiser..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="ad-placement-in" class="block text-xs font-extrabold mb-1">Placement *</label>
+              <select id="ad-placement-in" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold">
+                <option value="all">All Slots (Banner + Grid + Unlock Gate)</option>
+                <option value="top_banner">Top Banner</option>
+                <option value="grid_block">Grid Block</option>
+                <option value="unlock_gate">Unlock Gate</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="ad-desc-in" class="block text-xs font-extrabold mb-1">Ad Description *</label>
+              <input type="text" id="ad-desc-in" required placeholder="Short ad text..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="ad-link-in" class="block text-xs font-extrabold mb-1">Target URL</label>
+              <input type="url" id="ad-link-in" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label for="ad-rate-in" class="block text-xs font-extrabold mb-1">Rate per Click (PKR)</label>
+              <input type="number" id="ad-rate-in" value="0" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label for="ad-img-in" class="block text-xs font-extrabold mb-1">Banner Image URL (Optional)</label>
+              <input type="url" id="ad-img-in" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <button type="submit" id="save-ad-submit-btn" class="w-full py-2.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-sm shadow transition">
+              Run Ad Campaign
+            </button>
+          </div>
+        </form>
+
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 mb-3">Ad Campaigns (Real Views &amp; Clicks)</h4>
+          <div id="admin-ads-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LIVE CLOUD SYNC (FIREBASE REALTIME DATABASE) -->
+      <div id="admin-panel-cloud-sync" class="hidden p-5 sm:p-6 space-y-5">
+        <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/25 border border-sky-200 dark:border-sky-800/60 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-black text-slate-900 dark:text-white">☁️ Live Cloud Sync (Firebase Realtime Database)</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Connect your Firebase Realtime Database URL once so uploads, ads, and quizzes sync live to students without editing HTML.
+              </p>
+            </div>
+            <span id="cloud-sync-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">Not Connected</span>
+          </div>
+
+          <div>
+            <label for="firebase-db-url-input" class="block text-xs font-extrabold mb-1">Firebase Realtime Database URL</label>
+            <input
+              type="url"
+              id="firebase-db-url-input"
+              placeholder="https://your-project-id-default-rtdb.firebaseio.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono"
+            />
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="connectAndPushCloud()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold transition">
+              Connect &amp; Push Current Data to Cloud
+            </button>
+            <button type="button" onclick="pullFromCloud(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition">
+              Pull Latest Data from Cloud
+            </button>
+            <button type="button" onclick="disconnectCloud()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+              Disconnect Cloud
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: MANAGE LIBRARY, PAYMENT SETTINGS & RESET -->
+      <div id="admin-panel-manage-all" class="hidden p-5 sm:p-6 space-y-6">
+        <!-- Payment Details & Unlock Code Settings -->
+        <form onsubmit="handleSavePaymentSettings(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <h4 class="text-sm font-black">Paid Item Payment Details &amp; Student Unlock Code</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="pay-unlock-code-in" class="block text-xs font-extrabold mb-1">Student Unlock Code (for Paid items)</label>
+              <input type="text" id="pay-unlock-code-in" placeholder="e.g. ALLINONE-VIP" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold" />
+            </div>
+            <div>
+              <label for="pay-default-price-in" class="block text-xs font-extrabold mb-1">Default Paid Price Label (PKR)</label>
+              <input type="number" id="pay-default-price-in" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label for="pay-instructions-in" class="block text-xs font-extrabold mb-1">JazzCash / EasyPaisa / Bank Account Details Shown to Students</label>
+            <textarea id="pay-instructions-in" rows="3" placeholder="JazzCash: 0300-0000000&#10;EasyPaisa: 0345-0000000&#10;Send payment screenshot/TID on WhatsApp to get your unlock code." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></textarea>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Save Payment Settings</button>
+        </form>
+
+        <!-- Catalog & Counter Management -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="clearStarterItems()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">
+              Clear Starter Items (100% Empty/Own)
+            </button>
+            <button type="button" onclick="resetRealCounters()" class="px-3.5 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold">
+              Reset Real Counters to 0
+            </button>
+            <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+              Export JSON Backup
+            </button>
+          </div>
+          <label class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold cursor-pointer">
+            Import JSON
+            <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div id="admin-library-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const OWNER_PASSWORD = 'Fayaz@110';
+
+    const AGENCIES = [
+      { id: 'ALL', name: 'All Agencies', icon: '🌐' },
+      { id: 'FPSC', name: 'FPSC', icon: '🏛️' },
+      { id: 'PPSC', name: 'PPSC', icon: '🌾' },
+      { id: 'SPSC', name: 'SPSC', icon: '🕌' },
+      { id: 'BPSC', name: 'BPSC', icon: '⛰️' },
+      { id: 'SIBA', name: 'SIBA', icon: '🎓' },
+      { id: 'NTS', name: 'NTS', icon: '📋' },
+      { id: 'STS', name: 'STS', icon: '📑' },
+      { id: 'PTS', name: 'PTS', icon: '✅' },
+      { id: 'FIA', name: 'FIA', icon: '🕵️' },
+      { id: 'NCCIA', name: 'NCCIA', icon: '🛡️' },
+      { id: 'ICT Police', name: 'ICT Police', icon: '🚓' },
+      { id: 'PST / JEST / SST', name: 'PST/JEST/SST', icon: '👩‍🏫' }
+    ];
+
+    // Starter study blocks (ZERO fake views/clicks/revenue; removable in 1 click in Admin)
+    const STARTER_MATERIALS = [
+      {
+        id: 'starter-mat-1',
+        title: 'FIA & NCCIA Written Test Syllabus & Preparation Outline',
+        category: 'FIA',
+        type: 'Notes',
+        monetization: 'ad_only',
+        price: 0,
+        isStarter: true,
+        date: '2026-11-27',
+        meta: 'Starter Study Note',
+        externalUrl: '',
+        summary: 'Structured subject outline covering English, Intelligence/IQ, Pakistan & Current Affairs, Islamiat, and Cyber/Investigation basics.',
+        content: 'FIA & NCCIA Preparation Outline:\n\n1. English Grammar, Vocabulary & Comprehension\n2. Analytical & Quantitative Reasoning\n3. Pakistan Affairs, Constitution & Current Affairs\n4. Islamiat\n5. Computer Fundamentals & Cyber Laws (PECA 2016)'
+      },
+      {
+        id: 'starter-mat-2',
+        title: 'FPSC, PPSC, SPSC & BPSC One-Paper GK & Past Paper Guide',
+        category: 'FPSC',
+        type: 'Past Paper',
+        monetization: 'both',
+        price: 250,
+        isStarter: true,
+        date: '2026-11-27',
+        meta: 'Starter Past Paper Guide',
+        externalUrl: '',
+        summary: 'Core topics frequently tested across public service commissions and testing services (SIBA, NTS, STS, PTS).',
+        content: 'Public Service Commission & Testing Service Core Topics:\n\n- Geography of Pakistan: Rivers, Dams, Passes, Provinces & Borders\n- World Geography: Capitals, Currencies, Organizations & Straits\n- Everyday Science & Basic Arithmetic\n- Urdu, Sindhi/Regional Literature & General Knowledge'
+      }
+    ];
+
+    const STARTER_QUIZZES = [
+      {
+        id: 'starter-quiz-1',
+        title: 'General Knowledge & Pakistan Affairs Practice Quiz',
+        category: 'NTS',
+        monetization: 'ad_only',
+        price: 0,
+        isStarter: true,
+        durationMinutes: 5,
+        questions: [
+          {
+            q: 'Which city is the capital of Pakistan?',
+            options: ['Karachi', 'Lahore', 'Islamabad', 'Peshawar'],
+            correct: 2,
+            exp: 'Islamabad became the capital city of Pakistan.'
+          },
+          {
+            q: 'Which agency investigates cyber crimes under PECA in Pakistan?',
+            options: ['NCCIA', 'NADRA', 'SECP', 'SBP'],
+            correct: 0,
+            exp: 'National Cyber Crime Investigation Agency (NCCIA) handles cyber crime investigations.'
+          }
+        ]
+      }
+    ];
+
+    let state = {
+      materials: [],
+      quizzes: [],
+      ads: [],
+      selectedCategory: 'ALL',
+      selectedType: 'ALL',
+      selectedMonetization: 'ALL',
+      searchQuery: '',
+      isAdminAuthenticated: false,
+      paidPassUnlocked: false,
+      unlockedItemIds: [],
+      paymentSettings: {
+        unlockCode: 'ALLINONE-PASS',
+        defaultPrice: 250,
+        instructions: 'Configure your JazzCash / EasyPaisa / Bank details inside Admin → Library, Payment & Reset.'
+      },
+      // ALL REAL COUNTERS START AT 0
+      realStats: {
+        materialOpens: 0,
+        quizStarts: 0,
+        adViews: 0,
+        adClicks: 0,
+        adEarningsPkr: 0,
+        paidUnlocksCount: 0,
+        paidEarningsPkr: 0
+      },
+      cloudConfig: {
+        dbUrl: ''
+      },
+      fontScale: 1,
+      stagedMcqs: [],
+      pendingUnlockTarget: null,
+      adGateInterval: null,
+      activeQuiz: null,
+      quizIdx: 0,
+      quizAnswers: [],
+      quizSeconds: 300,
+      quizTimer: null
+    };
+
+    function loadState() {
+      try {
+        const m = localStorage.getItem('aio_real_materials_v1');
+        const q = localStorage.getItem('aio_real_quizzes_v1');
+        const a = localStorage.getItem('aio_real_ads_v1');
+        const st = localStorage.getItem('aio_real_stats_v1');
+        const pay = localStorage.getItem('aio_real_payment_v1');
+        const cld = localStorage.getItem('aio_real_cloud_v1');
+        const pass = localStorage.getItem('aio_real_paid_pass_v1');
+        const unl = localStorage.getItem('aio_real_unlocked_ids_v1');
+        const adm = sessionStorage.getItem('aio_real_admin_v1');
+        const theme = localStorage.getItem('aio_real_theme_v1');
+
+        state.materials = m !== null ? JSON.parse(m) : [...STARTER_MATERIALS];
+        state.quizzes = q !== null ? JSON.parse(q) : [...STARTER_QUIZZES];
+        state.ads = a !== null ? JSON.parse(a) : [];
+        if (st) state.realStats = { ...state.realStats, ...JSON.parse(st) };
+        if (pay) state.paymentSettings = { ...state.paymentSettings, ...JSON.parse(pay) };
+        if (cld) state.cloudConfig = { ...state.cloudConfig, ...JSON.parse(cld) };
+        state.paidPassUnlocked = pass === 'true';
+        state.unlockedItemIds = unl ? JSON.parse(unl) : [];
+        state.isAdminAuthenticated = adm === 'true';
+
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (err) {
+        state.materials = [...STARTER_MATERIALS];
+        state.quizzes = [...STARTER_QUIZZES];
+        state.ads = [];
+      }
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem('aio_real_materials_v1', JSON.stringify(state.materials));
+        localStorage.setItem('aio_real_quizzes_v1', JSON.stringify(state.quizzes));
+        localStorage.setItem('aio_real_ads_v1', JSON.stringify(state.ads));
+        localStorage.setItem('aio_real_stats_v1', JSON.stringify(state.realStats));
+        localStorage.setItem('aio_real_payment_v1', JSON.stringify(state.paymentSettings));
+        localStorage.setItem('aio_real_cloud_v1', JSON.stringify(state.cloudConfig));
+        localStorage.setItem('aio_real_paid_pass_v1', String(state.paidPassUnlocked));
+        localStorage.setItem('aio_real_unlocked_ids_v1', JSON.stringify(state.unlockedItemIds));
+      } catch (err) {
+        console.error('Local save error:', err);
+      }
+    }
+
+    async function persistState(pushToCloud = true) {
+      saveLocal();
+      updateAdminStats();
+      if (pushToCloud && state.cloudConfig.dbUrl) {
+        await pushCloudSnapshot(false);
+      }
+    }
+
+    // FIREBASE REALTIME DATABASE REST SYNC (Zero build step needed)
+    function normalizeDbUrl(url) {
+      return String(url || '').trim().replace(/\/+$/, '');
+    }
+
+    async function pushCloudSnapshot(showFeedback = true) {
+      const base = normalizeDbUrl(state.cloudConfig.dbUrl);
+      if (!base) {
+        if (showFeedback) showToast('Enter a valid Firebase Realtime Database URL first.');
+        return;
+      }
+      const payload = {
+        materials: state.materials,
+        quizzes: state.quizzes,
+        ads: state.ads,
+        paymentSettings: state.paymentSettings,
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        const res = await fetch(`${base}/all_in_one_portal.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        updateCloudStatusUI(true);
+        if (showFeedback) showToast('☁️ Pushed live catalog & ads to Firebase!');
+      } catch (err) {
+        updateCloudStatusUI(false);
+        if (showFeedback) showToast('❌ Cloud push failed. Check Firebase URL & rules.');
+      }
+    }
+
+    async function pullFromCloud(showFeedback = false) {
+      const base = normalizeDbUrl(state.cloudConfig.dbUrl);
+      if (!base) {
+        if (showFeedback) showToast('Enter a Firebase Realtime Database URL first.');
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/all_in_one_portal.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data) {
+          if (Array.isArray(data.materials)) state.materials = data.materials;
+          if (Array.isArray(data.quizzes)) state.quizzes = data.quizzes;
+          if (Array.isArray(data.ads)) state.ads = data.ads;
+          if (data.paymentSettings) state.paymentSettings = { ...state.paymentSettings, ...data.paymentSettings };
+          saveLocal();
+          renderTopAdBanner();
+          applyFilters();
+          renderAdminAdsList();
+          renderAdminLibraryList();
+          updateAdminStats();
+        }
+        updateCloudStatusUI(true);
+        if (showFeedback) showToast('☁️ Synced latest data from Firebase!');
+      } catch (err) {
+        updateCloudStatusUI(false);
+        if (showFeedback) showToast('❌ Could not fetch from Firebase.');
+      }
+    }
+
+    async function connectAndPushCloud() {
+      const inputVal = normalizeDbUrl(document.getElementById('firebase-db-url-input').value);
+      if (!inputVal || !inputVal.startsWith('https://')) {
+        showToast('Enter a valid https://...firebaseio.com URL.');
+        return;
+      }
+      state.cloudConfig.dbUrl = inputVal;
+      saveLocal();
+      await pushCloudSnapshot(true);
+    }
+
+    function disconnectCloud() {
+      state.cloudConfig.dbUrl = '';
+      document.getElementById('firebase-db-url-input').value = '';
+      saveLocal();
+      updateCloudStatusUI(false);
+      showToast('Disconnected Firebase Cloud Sync.');
+    }
+
+    function updateCloudStatusUI(connected) {
+      const badge = document.getElementById('cloud-sync-badge');
+      const pill = document.getElementById('admin-cloud-status-pill');
+      if (connected && state.cloudConfig.dbUrl) {
+        if (badge) {
+          badge.textContent = 'Connected';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+        }
+        if (pill) {
+          pill.textContent = 'Cloud: Connected';
+          pill.className = 'px-2 py-0.5 rounded bg-emerald-800 text-emerald-200 text-[11px] font-bold';
+        }
+      } else {
+        if (badge) {
+          badge.textContent = state.cloudConfig.dbUrl ? 'Configured' : 'Not Connected';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700';
+        }
+        if (pill) {
+          pill.textContent = 'Cloud: Off';
+          pill.className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-bold';
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadState();
+      updateThemeUI();
+      updateAccessBadgeUI();
+      updateAdminVisibility();
+      syncAdminInputsFromState();
+      renderAgencyGrid();
+      renderTopAdBanner();
+      applyFilters();
+
+      if (state.cloudConfig.dbUrl) {
+        await pullFromCloud(false);
+      }
+
+      if (window.location.hash === '#admin') {
+        openSecretAdminLogin();
+      }
+    });
+
+    function syncAdminInputsFromState() {
+      const fbInput = document.getElementById('firebase-db-url-input');
+      if (fbInput) fbInput.value = state.cloudConfig.dbUrl || '';
+
+      const codeIn = document.getElementById('pay-unlock-code-in');
+      const priceIn = document.getElementById('pay-default-price-in');
+      const instIn = document.getElementById('pay-instructions-in');
+      if (codeIn) codeIn.value = state.paymentSettings.unlockCode || '';
+      if (priceIn) priceIn.value = state.paymentSettings.defaultPrice ?? 250;
+      if (instIn) instIn.value = state.paymentSettings.instructions || '';
+      updateCloudStatusUI(Boolean(state.cloudConfig.dbUrl));
+    }
+
+    // SECRET ADMIN TRIGGERS
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) || (e.altKey && (e.key === 'A' || e.key === 'a'))) {
+        e.preventDefault();
+        if (state.isAdminAuthenticated) openAdminStudio('upload-material');
+        else openSecretAdminLogin();
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') openSecretAdminLogin();
+    });
+
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoSecretTap() {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        if (state.isAdminAuthenticated) openAdminStudio('upload-material');
+        else openSecretAdminLogin();
+        return;
+      }
+      logoTapTimer = setTimeout(() => {
+        if (logoTapCount === 1) resetAllFilters();
+        logoTapCount = 0;
+      }, 650);
+    }
+
+    function openSecretAdminLogin() {
+      document.getElementById('owner-password-input').value = '';
+      document.getElementById('secret-admin-login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('owner-password-input').focus(), 100);
+    }
+
+    function handleAdminPasswordSubmit(e) {
+      e.preventDefault();
+      const val = document.getElementById('owner-password-input').value;
+      if (val === OWNER_PASSWORD) {
+        state.isAdminAuthenticated = true;
+        sessionStorage.setItem('aio_real_admin_v1', 'true');
+        closeModal('secret-admin-login-modal');
+        updateAdminVisibility();
+        openAdminStudio('upload-material');
+        showToast('🔓 Admin Panel Unlocked.');
+      } else {
+        showToast('❌ Incorrect password.');
+        document.getElementById('owner-password-input').value = '';
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdminAuthenticated = false;
+      sessionStorage.removeItem('aio_real_admin_v1');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      closeModal('admin-studio-modal');
+      updateAdminVisibility();
+      showToast('Logged out.');
+    }
+
+    function updateAdminVisibility() {
+      const bar = document.getElementById('owner-admin-bar');
+      if (state.isAdminAuthenticated) bar.classList.remove('hidden');
+      else bar.classList.add('hidden');
+    }
+
+    // ACCESSIBILITY & THEME
+    function adjustFontSize(delta) {
+      state.fontScale = Math.min(1.25, Math.max(0.85, +(state.fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', state.fontScale);
+      showToast(`Text scale: ${Math.round(state.fontScale * 100)}%`);
+    }
+
+    function resetFontSize() {
+      state.fontScale = 1;
+      document.documentElement.style.setProperty('--font-scale', 1);
+      showToast('Text scale: 100%');
+    }
+
+    function toggleHighContrast() {
+      document.body.classList.toggle('high-contrast');
+      showToast(document.body.classList.contains('high-contrast') ? 'High contrast ON' : 'High contrast OFF');
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('aio_real_theme_v1', isDark ? 'dark' : 'light');
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    // TOP BANNER AD (Tracks real views & clicks only)
+    function renderTopAdBanner() {
+      const container = document.getElementById('top-ad-banner-container');
+      const activeTopAds = state.ads.filter(a => a.active && (a.placement === 'top_banner' || a.placement === 'all'));
+
+      if (activeTopAds.length === 0) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      const ad = activeTopAds[0];
+      ad.views = (ad.views || 0) + 1;
+      state.realStats.adViews += 1;
+      saveLocal();
+
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="max-w-6xl mx-auto rounded-2xl border border-dashed border-amber-400/70 bg-white dark:bg-slate-800/90 p-3 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 rounded">Ad</span>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(ad.title)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(ad.desc)} • <span class="font-semibold text-emerald-600">${escapeHtml(ad.sponsor)}</span></p>
+            </div>
+          </div>
+          <button type="button" onclick="recordAdClick('${ad.id}')" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shrink-0">
+            Open Link ↗
+          </button>
+        </div>
+      `;
+    }
+
+    function recordAdClick(adId) {
+      const ad = state.ads.find(a => a.id === adId);
+      if (!ad) return;
+      ad.clicks = (ad.clicks || 0) + 1;
+      const earned = Number(ad.ratePkr || 0);
+      ad.earnedPkr = (ad.earnedPkr || 0) + earned;
+      state.realStats.adClicks += 1;
+      state.realStats.adEarningsPkr += earned;
+      saveLocal();
+      updateAdminStats();
+      renderAdminAdsList();
+
+      if (ad.link) {
+        window.open(ad.link, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // FILTERS & UNIFIED MULTI-COLUMN BLOCK GRID
+    function renderAgencyGrid() {
+      const grid = document.getElementById('category-block-grid');
+      grid.innerHTML = AGENCIES.map(ag => {
+        const active = state.selectedCategory === ag.id;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${ag.id}')"
+            class="flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition ${
+              active
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : 'bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+            }"
+          >
+            <span class="text-base shrink-0" aria-hidden="true">${ag.icon}</span>
+            <span class="font-extrabold text-xs truncate">${ag.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderAgencyGrid();
+      applyFilters();
+    }
+
+    function setTypeFilter(type) {
+      state.selectedType = type;
+      document.querySelectorAll('.type-pill').forEach(btn => {
+        const active = btn.dataset.type === type;
+        btn.className = active
+          ? 'type-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white dark:bg-emerald-600 transition'
+          : 'type-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+      applyFilters();
+    }
+
+    function quickFilterType(type) {
+      setTypeFilter(type);
+      document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearSearch() {
+      document.getElementById('global-search').value = '';
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'ALL';
+      state.selectedType = 'ALL';
+      document.getElementById('global-search').value = '';
+      document.getElementById('monetization-filter').value = 'ALL';
+      renderAgencyGrid();
+      setTypeFilter('ALL');
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById('global-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      state.searchQuery = searchEl.value.trim().toLowerCase();
+      state.selectedMonetization = document.getElementById('monetization-filter').value;
+
+      if (state.searchQuery) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      const quizBlocks = state.quizzes.map(q => ({
+        id: q.id,
+        title: q.title,
+        category: q.category,
+        type: 'Quiz',
+        monetization: q.monetization,
+        price: Number(q.price || state.paymentSettings.defaultPrice || 0),
+        date: q.date || '',
+        meta: `${q.questions.length} MCQs • ${q.durationMinutes || 5} Min`,
+        summary: `${q.category} practice quiz (${q.questions.length} questions).`,
+        isQuiz: true
+      }));
+
+      const unified = [...state.materials, ...quizBlocks];
+
+      const filtered = unified.filter(item => {
+        const matchCat = state.selectedCategory === 'ALL' || item.category === state.selectedCategory;
+        const matchType = state.selectedType === 'ALL' || item.type === state.selectedType;
+        const matchMon = state.selectedMonetization === 'ALL' || item.monetization === state.selectedMonetization;
+        const matchSearch = !state.searchQuery ||
+          item.title.toLowerCase().includes(state.searchQuery) ||
+          item.category.toLowerCase().includes(state.searchQuery) ||
+          item.type.toLowerCase().includes(state.searchQuery) ||
+          (item.summary && item.summary.toLowerCase().includes(state.searchQuery));
+        return matchCat && matchType && matchMon && matchSearch;
+      });
+
+      renderUnifiedBlockGrid(filtered);
+    }
+
+    function isItemUnlockedForUser(item) {
+      if (state.isAdminAuthenticated || state.paidPassUnlocked) return true;
+      return state.unlockedItemIds.includes(item.id);
+    }
+
+    function renderUnifiedBlockGrid(items) {
+      const grid = document.getElementById('unified-block-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('results-count-badge');
+
+      countBadge.textContent = `${items.length} ${items.length === 1 ? 'Block' : 'Blocks'}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      const typeIcons = {
+        'Job Ad': '📢',
+        'Notes': '📝',
+        'Book': '📚',
+        'PDF': '📄',
+        'Past Paper': '🗂️',
+        'Quiz': '🧠'
+      };
+
+      const activeGridAds = state.ads.filter(a => a.active && (a.placement === 'grid_block' || a.placement === 'all'));
+      let html = '';
+
+      items.forEach((item, index) => {
+        const unlocked = isItemUnlockedForUser(item);
+        const priceVal = Number(item.price || state.paymentSettings.defaultPrice || 0);
+        let badgeHtml = '';
+        let actionHtml = '';
+
+        if (item.monetization === 'ad_only') {
+          badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Sirf Ad</span>`;
+          actionHtml = `
+            <button type="button" onclick="startAdGateForItem('${item.id}', ${!!item.isQuiz}, false)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition">
+              ${item.isQuiz ? 'Open Quiz (Ad)' : 'Open Material (Ad)'}
+            </button>
+          `;
+        } else if (item.monetization === 'paid_only') {
+          badgeHtml = unlocked
+            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">Unlocked</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Sirf Paid${priceVal > 0 ? ` • Rs. ${priceVal}` : ''}</span>`;
+
+          actionHtml = unlocked
+            ? `<button type="button" onclick="openUnlockedItem('${item.id}', ${!!item.isQuiz})" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm transition">
+                ${item.isQuiz ? 'Start Quiz' : 'Open Material'}
+              </button>`
+            : `<button type="button" onclick="openPaymentModal('${item.id}', ${priceVal})" class="w-full py-2.5 px-4 rounded-xl vip-shimmer text-white font-extrabold text-xs sm:text-sm transition">
+                Paid Unlock${priceVal > 0 ? ` (Rs. ${priceVal})` : ''}
+              </button>`;
+        } else {
+          // BOTH (Ad + Paid)
+          badgeHtml = unlocked
+            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">Unlocked</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">Both (Ad + Paid)</span>`;
+
+          if (unlocked) {
+            actionHtml = `
+              <button type="button" onclick="openUnlockedItem('${item.id}', ${!!item.isQuiz})" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm transition">
+                ${item.isQuiz ? 'Start Quiz' : 'Open Material'}
+              </button>
+            `;
+          } else {
+            actionHtml = `
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="startAdGateForItem('${item.id}', ${!!item.isQuiz}, true)" class="py-2.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition text-center">
+                  Ad Option
+                </button>
+                <button type="button" onclick="openPaymentModal('${item.id}', ${priceVal})" class="py-2.5 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs transition text-center">
+                  Paid Option${priceVal > 0 ? ` (Rs.${priceVal})` : ''}
+                </button>
+              </div>
+            `;
+          }
+        }
+
+        html += `
+          <article class="hc-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg hover:border-emerald-500/60 transition flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-slate-900 text-white dark:bg-slate-800 dark:text-emerald-400">
+                    ${escapeHtml(item.category)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    ${typeIcons[item.type] || '📄'} ${escapeHtml(item.type)}
+                  </span>
+                </div>
+                ${badgeHtml}
+              </div>
+
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-2">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
+                ${escapeHtml(item.summary || '')}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span class="truncate max-w-[70%]">${escapeHtml(item.meta || '')}</span>
+                <span>${escapeHtml(item.date || '')}</span>
+              </div>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+
+        // Insert active Grid Ad only when configured by Admin
+        if (activeGridAds.length > 0 && (index + 1) % 6 === 0) {
+          const ad = activeGridAds[Math.floor(index / 6) % activeGridAds.length];
+          ad.views = (ad.views || 0) + 1;
+          state.realStats.adViews += 1;
+          html += `
+            <article class="rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/60 dark:bg-amber-950/25 p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950">Ad</span>
+                  <span class="text-xs font-bold text-amber-700 dark:text-amber-400">${escapeHtml(ad.sponsor)}</span>
+                </div>
+                ${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.title)}" onerror="this.style.display='none'" class="w-full h-28 object-cover rounded-xl mb-3" />` : ''}
+                <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug mb-2">${escapeHtml(ad.title)}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(ad.desc)}</p>
+              </div>
+              <div class="pt-3 border-t border-amber-200/60 dark:border-amber-800/40">
+                <button type="button" onclick="recordAdClick('${ad.id}')" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs transition">
+                  Open Ad Link ↗
+                </button>
+              </div>
+            </article>
+          `;
+        }
+      });
+
+      saveLocal();
+      grid.innerHTML = html;
+    }
+
+    // AD GATE FOR AD-SUPPORTED / BOTH ITEMS
+    function startAdGateForItem(id, isQuiz, hasPaidOption) {
+      state.pendingUnlockTarget = { id, isQuiz };
+      const gateAds = state.ads.filter(a => a.active && (a.placement === 'unlock_gate' || a.placement === 'all'));
+      const ad = gateAds[0] || null;
+
+      const creativeEl = document.getElementById('ad-gate-creative');
+      if (ad) {
+        ad.views = (ad.views || 0) + 1;
+        state.realStats.adViews += 1;
+        saveLocal();
+        creativeEl.innerHTML = `
+          <div class="bg-slate-900 text-white p-5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">${escapeHtml(ad.sponsor)}</div>
+            ${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" alt="Ad" onerror="this.style.display='none'" class="w-full h-32 object-cover rounded-xl mb-3" />` : ''}
+            <h4 class="text-base font-black">${escapeHtml(ad.title)}</h4>
+            <p class="text-xs text-slate-300 mt-1">${escapeHtml(ad.desc)}</p>
+            ${ad.link ? `<button type="button" onclick="recordAdClick('${ad.id}')" class="mt-3 px-3.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs">Visit Link ↗</button>` : ''}
+          </div>
+        `;
+      } else {
+        creativeEl.innerHTML = `
+          <div class="bg-slate-100 dark:bg-slate-800 p-5 text-center">
+            <p class="text-xs font-bold text-slate-600 dark:text-slate-300">No active gate ad configured yet. Add an ad campaign in Admin → Ad Run / Campaigns.</p>
+          </div>
+        `;
+      }
+
+      const paidBtn = document.getElementById('ad-gate-paid-btn');
+      if (hasPaidOption) paidBtn.classList.remove('hidden');
+      else paidBtn.classList.add('hidden');
+
+      let secondsLeft = ad ? 5 : 1;
+      const totalSec = secondsLeft;
+      const proceedBtn = document.getElementById('ad-gate-proceed-btn');
+      const barEl = document.getElementById('ad-countdown-bar');
+      const statusText = document.getElementById('ad-gate-status-text');
+
+      proceedBtn.disabled = true;
+      barEl.style.width = '0%';
+      statusText.innerHTML = `Please wait <span id="ad-countdown-num" class="text-emerald-600 font-black text-base">${secondsLeft}</span>s...`;
+      proceedBtn.textContent = `Wait ${secondsLeft}s...`;
+
+      document.getElementById('ad-gate-modal').classList.remove('hidden');
+
+      clearInterval(state.adGateInterval);
+      state.adGateInterval = setInterval(() => {
+        secondsLeft -= 1;
+        barEl.style.width = `${((totalSec - secondsLeft) / totalSec) * 100}%`;
+        if (secondsLeft > 0) {
+          const n = document.getElementById('ad-countdown-num');
+          if (n) n.textContent = secondsLeft;
+          proceedBtn.textContent = `Wait ${secondsLeft}s...`;
+        } else {
+          clearInterval(state.adGateInterval);
+          if (ad) {
+            ad.clicks = (ad.clicks || 0) + 1;
+            const earned = Number(ad.ratePkr || 0);
+            ad.earnedPkr = (ad.earnedPkr || 0) + earned;
+            state.realStats.adClicks += 1;
+            state.realStats.adEarningsPkr += earned;
+            saveLocal();
+            updateAdminStats();
+          }
+          statusText.innerHTML = `<span class="text-emerald-600 font-extrabold">Ready to open.</span>`;
+          proceedBtn.disabled = false;
+          proceedBtn.textContent = 'Continue to Item';
+        }
+      }, 1000);
+    }
+
+    function handleAdGatePaidSwitch() {
+      const target = state.pendingUnlockTarget;
+      closeAdGate();
+      if (target) {
+        const item = target.isQuiz
+          ? state.quizzes.find(q => q.id === target.id)
+          : state.materials.find(m => m.id === target.id);
+        openPaymentModal(target.id, item ? Number(item.price || 0) : 0);
+      }
+    }
+
+    function completeAdGateUnlock() {
+      clearInterval(state.adGateInterval);
+      closeModal('ad-gate-modal');
+      if (state.pendingUnlockTarget) {
+        const { id, isQuiz } = state.pendingUnlockTarget;
+        state.pendingUnlockTarget = null;
+        openUnlockedItem(id, isQuiz);
+      }
+    }
+
+    function closeAdGate() {
+      clearInterval(state.adGateInterval);
+      closeModal('ad-gate-modal');
+    }
+
+    // PAID UNLOCK MODAL & CODE VERIFICATION
+    let pendingPaidItemId = null;
+    let pendingPaidPrice = 0;
+
+    function openPaymentModal(itemId, price) {
+      pendingPaidItemId = itemId || null;
+      pendingPaidPrice = Number(price ?? state.paymentSettings.defaultPrice ?? 0);
+
+      document.getElementById('payment-item-price').textContent = pendingPaidPrice > 0 ? `Rs. ${pendingPaidPrice}` : 'Paid Pass';
+      document.getElementById('payment-instructions-display').textContent = state.paymentSettings.instructions || 'Contact admin for payment details.';
+      document.getElementById('payment-trx-code').value = '';
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function verifyPaidUnlock() {
+      const code = document.getElementById('payment-trx-code').value.trim();
+      const expectedCode = (state.paymentSettings.unlockCode || '').trim();
+
+      if (!code || !expectedCode || code !== expectedCode) {
+        showToast('❌ Invalid unlock code. Please check with the portal admin.');
+        return;
+      }
+
+      if (pendingPaidItemId) {
+        if (!state.unlockedItemIds.includes(pendingPaidItemId)) {
+          state.unlockedItemIds.push(pendingPaidItemId);
+        }
+      } else {
+        state.paidPassUnlocked = true;
+      }
+
+      state.realStats.paidUnlocksCount += 1;
+      state.realStats.paidEarningsPkr += pendingPaidPrice;
+      saveLocal();
+      updateAccessBadgeUI();
+      updateAdminStats();
+      applyFilters();
+      closeModal('payment-modal');
+      showToast('✅ Paid access verified & unlocked!');
+    }
+
+    function updateAccessBadgeUI() {
+      const badge = document.getElementById('header-access-badge');
+      const btn = document.getElementById('nav-access-btn-text');
+      if (state.paidPassUnlocked) {
+        badge.textContent = 'Paid Pass: Active';
+        btn.textContent = 'Paid Pass Active';
+      } else {
+        badge.textContent = `Unlocked Items: ${state.unlockedItemIds.length}`;
+        btn.textContent = 'Paid Access';
+      }
+    }
+
+    // OPEN UNLOCKED MATERIAL OR QUIZ (Increments real opens)
+    function openUnlockedItem(id, isQuiz) {
+      if (isQuiz) {
+        state.realStats.quizStarts += 1;
+        saveLocal();
+        updateAdminStats();
+        startQuiz(id);
+      } else {
+        state.realStats.materialOpens += 1;
+        saveLocal();
+        updateAdminStats();
+        openMaterialViewer(id);
+      }
+    }
+
+    function openMaterialViewer(id) {
+      const item = state.materials.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById('viewer-title').textContent = item.title;
+      document.getElementById('viewer-badges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-slate-900 text-white">${escapeHtml(item.category)}</span>
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">${escapeHtml(item.type)}</span>
+      `;
+      document.getElementById('viewer-meta').innerHTML = `
+        <div><span class="text-slate-400 block">Agency</span><strong>${escapeHtml(item.category)}</strong></div>
+        <div><span class="text-slate-400 block">Date</span><strong>${escapeHtml(item.date || '')}</strong></div>
+        <div class="col-span-2 sm:col-span-1"><span class="text-slate-400 block">Details</span><strong>${escapeHtml(item.meta || item.type)}</strong></div>
+      `;
+      document.getElementById('viewer-body').textContent = item.content || item.summary || '';
+
+      const extBtn = item.externalUrl
+        ? `<a href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm text-center">Open External Link ↗</a>`
+        : '';
+
+      document.getElementById('viewer-actions').innerHTML = `
+        <button type="button" onclick="downloadMaterialTxt('${item.id}')" class="w-full sm:w-auto flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+          Download Text (.txt)
+        </button>
+        ${extBtn}
+        <button type="button" onclick="closeModal('viewer-modal')" class="w-full sm:w-auto py-3 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm">
+          Close
+        </button>
+      `;
+
+      document.getElementById('viewer-modal').classList.remove('hidden');
+    }
+
+    function downloadMaterialTxt(id) {
+      const item = state.materials.find(m => m.id === id);
+      if (!item) return;
+      const text = `Title: ${item.title}\nAgency: ${item.category}\nType: ${item.type}\n\n${item.content || ''}`;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${item.category}_${item.title.replace(/[^a-z0-9]/gi, '_').slice(0, 35)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // QUIZ ENGINE
+    function startQuiz(quizId) {
+      const quiz = state.quizzes.find(q => q.id === quizId);
+      if (!quiz || !quiz.questions || quiz.questions.length === 0) {
+        showToast('This quiz has no questions yet.');
+        return;
+      }
+      state.activeQuiz = quiz;
+      state.quizIdx = 0;
+      state.quizAnswers = new Array(quiz.questions.length).fill(null);
+      state.quizSeconds = (quiz.durationMinutes || 5) * 60;
+
+      document.getElementById('quiz-category-badge').textContent = quiz.category;
+      document.getElementById('quiz-modal-title').textContent = quiz.title;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+
+      clearInterval(state.quizTimer);
+      updateQuizClock();
+      state.quizTimer = setInterval(() => {
+        state.quizSeconds -= 1;
+        updateQuizClock();
+        if (state.quizSeconds <= 0) {
+          clearInterval(state.quizTimer);
+          submitQuizScore();
+        }
+      }, 1000);
+
+      renderCurrentQuizQuestion();
+    }
+
+    function updateQuizClock() {
+      const m = String(Math.floor(state.quizSeconds / 60)).padStart(2, '0');
+      const s = String(state.quizSeconds % 60).padStart(2, '0');
+      document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+    }
+
+    function renderCurrentQuizQuestion() {
+      const quiz = state.activeQuiz;
+      const idx = state.quizIdx;
+      const qObj = quiz.questions[idx];
+      const picked = state.quizAnswers[idx];
+
+      document.getElementById('quiz-body').innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-3">
+          <span>Question ${idx + 1} of ${quiz.questions.length}</span>
+          <span>${Math.round(((idx + 1) / quiz.questions.length) * 100)}%</span>
+        </div>
+        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4">${escapeHtml(qObj.q)}</h4>
+        <div class="space-y-2.5">
+          ${qObj.options.map((opt, i) => {
+            let cls = 'border-slate-200 dark:border-slate-700 hover:border-emerald-500 bg-white dark:bg-slate-800/60';
+            if (picked !== null) {
+              if (i === qObj.correct) cls = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold';
+              else if (i === picked) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            }
+            return `
+              <button type="button" onclick="pickQuizOption(${i})" ${picked !== null ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 text-sm transition flex items-center gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center font-black text-xs shrink-0">${['A', 'B', 'C', 'D'][i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${picked !== null && qObj.exp ? `<div class="mt-4 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">${escapeHtml(qObj.exp)}</div>` : ''}
+        <div class="mt-6 flex items-center justify-between">
+          <button type="button" onclick="navQuiz(-1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">← Prev</button>
+          ${idx < quiz.questions.length - 1
+            ? `<button type="button" onclick="navQuiz(1)" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">Next →</button>`
+            : `<button type="button" onclick="submitQuizScore()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">Finish Quiz</button>`}
+        </div>
+      `;
+    }
+
+    function pickQuizOption(optIdx) {
+      if (state.quizAnswers[state.quizIdx] !== null) return;
+      state.quizAnswers[state.quizIdx] = optIdx;
+      renderCurrentQuizQuestion();
+    }
+
+    function navQuiz(dir) {
+      state.quizIdx = Math.min(state.activeQuiz.questions.length - 1, Math.max(0, state.quizIdx + dir));
+      renderCurrentQuizQuestion();
+    }
+
+    function submitQuizScore() {
+      clearInterval(state.quizTimer);
+      const quiz = state.activeQuiz;
+      let score = 0;
+      quiz.questions.forEach((q, i) => {
+        if (state.quizAnswers[i] === q.correct) score += 1;
+      });
+      const pct = Math.round((score / quiz.questions.length) * 100);
+
+      document.getElementById('quiz-body').innerHTML = `
+        <div class="text-center py-6">
+          <h4 class="text-2xl font-black text-slate-900 dark:text-white">Result</h4>
+          <p class="text-sm text-slate-500 mt-1">${escapeHtml(quiz.title)}</p>
+          <div class="my-6 inline-flex items-center gap-6 bg-slate-50 dark:bg-slate-800 px-6 py-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div><div class="text-xs text-slate-500">Score</div><div class="text-2xl font-black text-emerald-600">${score} / ${quiz.questions.length}</div></div>
+            <div class="h-8 w-px bg-slate-300 dark:bg-slate-600"></div>
+            <div><div class="text-xs text-slate-500">Percentage</div><div class="text-2xl font-black text-slate-900 dark:text-white">${pct}%</div></div>
+          </div>
+          <div class="flex justify-center gap-3">
+            <button type="button" onclick="startQuiz('${quiz.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">Retry</button>
+            <button type="button" onclick="closeQuizModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">Close</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeQuizModal() {
+      clearInterval(state.quizTimer);
+      closeModal('quiz-modal');
+    }
+
+    // =====================================================================
+    // ADMIN FUNCTIONS
+    // =====================================================================
+    function openAdminStudio(defaultTab) {
+      if (!state.isAdminAuthenticated) {
+        openSecretAdminLogin();
+        return;
+      }
+      syncAdminInputsFromState();
+      updateAdminStats();
+      renderAdminAdsList();
+      renderAdminLibraryList();
+      switchAdminTab(defaultTab || 'upload-material');
+      document.getElementById('admin-studio-modal').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      ['upload-material', 'ad-campaigns', 'cloud-sync', 'manage-all'].forEach(t => {
+        document.getElementById(`admin-panel-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`admin-tab-btn-${t}`);
+        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+      document.getElementById(`admin-tab-btn-${tab}`).className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white';
+    }
+
+    function toggleMaterialPriceField() {
+      const val = document.getElementById('mat-monetization').value;
+      const box = document.getElementById('mat-price-box');
+      if (val === 'ad_only') box.classList.add('opacity-40', 'pointer-events-none');
+      else box.classList.remove('opacity-40', 'pointer-events-none');
+    }
+
+    async function handleSaveMaterial(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-mat-id').value.trim();
+      const title = document.getElementById('mat-title').value.trim();
+      const category = document.getElementById('mat-category').value;
+      const type = document.getElementById('mat-type').value;
+      const monetization = document.getElementById('mat-monetization').value;
+      const price = monetization === 'ad_only' ? 0 : Number(document.getElementById('mat-price').value || 0);
+      const meta = document.getElementById('mat-meta').value.trim() || type;
+      const externalUrl = document.getElementById('mat-external-url').value.trim();
+      const content = document.getElementById('mat-content').value.trim();
+      const summary = content.slice(0, 150) + (content.length > 150 ? '...' : '');
+
+      if (editId) {
+        const idx = state.materials.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          state.materials[idx] = {
+            ...state.materials[idx],
+            title, category, type, monetization, price, meta, externalUrl, summary, content, isStarter: false
+          };
+        }
+        cancelEditMaterial();
+        showToast('Updated material block.');
+      } else {
+        state.materials.unshift({
+          id: 'mat-' + Date.now(),
+          title, category, type, monetization, price,
+          isStarter: false,
+          date: new Date().toISOString().slice(0, 10),
+          meta, externalUrl, summary, content
+        });
+        showToast('Published material block.');
+      }
+
+      e.target.reset();
+      toggleMaterialPriceField();
+      applyFilters();
+      renderAdminLibraryList();
+      await persistState(true);
+    }
+
+    function startEditMaterial(id) {
+      const item = state.materials.find(m => m.id === id);
+      if (!item) return;
+      switchAdminTab('upload-material');
+      document.getElementById('edit-mat-id').value = item.id;
+      document.getElementById('mat-title').value = item.title;
+      document.getElementById('mat-category').value = item.category;
+      document.getElementById('mat-type').value = item.type;
+      document.getElementById('mat-monetization').value = item.monetization;
+      document.getElementById('mat-price').value = item.price || 0;
+      document.getElementById('mat-meta').value = item.meta || '';
+      document.getElementById('mat-external-url').value = item.externalUrl || '';
+      document.getElementById('mat-content').value = item.content || '';
+      document.getElementById('mat-form-heading').textContent = 'Edit Material Block';
+      document.getElementById('save-mat-submit-btn').textContent = 'Save Changes';
+      document.getElementById('cancel-edit-mat-btn').classList.remove('hidden');
+      toggleMaterialPriceField();
+    }
+
+    function cancelEditMaterial() {
+      document.getElementById('edit-mat-id').value = '';
+      document.getElementById('mat-form-heading').textContent = 'Add Material Block (Job Ad, Notes, Book, PDF, Past Paper)';
+      document.getElementById('save-mat-submit-btn').textContent = 'Publish Material Block';
+      document.getElementById('cancel-edit-mat-btn').classList.add('hidden');
+    }
+
+    function stageMcqItem() {
+      const q = document.getElementById('mcq-q-in').value.trim();
+      const o0 = document.getElementById('mcq-o0').value.trim();
+      const o1 = document.getElementById('mcq-o1').value.trim();
+      const o2 = document.getElementById('mcq-o2').value.trim();
+      const o3 = document.getElementById('mcq-o3').value.trim();
+      const correct = Number(document.getElementById('mcq-ans-in').value);
+      const exp = document.getElementById('mcq-exp-in').value.trim();
+
+      if (!q || !o0 || !o1 || !o2 || !o3) {
+        showToast('Enter question and all 4 options.');
+        return;
+      }
+
+      state.stagedMcqs.push({ q, options: [o0, o1, o2, o3], correct, exp });
+      document.getElementById('staged-mcq-count').textContent = state.stagedMcqs.length;
+      document.getElementById('mcq-q-in').value = '';
+      document.getElementById('mcq-o0').value = '';
+      document.getElementById('mcq-o1').value = '';
+      document.getElementById('mcq-o2').value = '';
+      document.getElementById('mcq-o3').value = '';
+      document.getElementById('mcq-exp-in').value = '';
+    }
+
+    async function handleUploadQuiz(e) {
+      e.preventDefault();
+      if (document.getElementById('mcq-q-in').value.trim()) stageMcqItem();
+      if (state.stagedMcqs.length === 0) {
+        showToast('Stage at least 1 MCQ question first.');
+        return;
+      }
+
+      const title = document.getElementById('quiz-title-in').value.trim();
+      const category = document.getElementById('quiz-cat-in').value;
+      const monetization = document.getElementById('quiz-monetization-in').value;
+
+      state.quizzes.unshift({
+        id: 'quiz-' + Date.now(),
+        title,
+        category,
+        monetization,
+        price: monetization === 'ad_only' ? 0 : Number(state.paymentSettings.defaultPrice || 0),
+        isStarter: false,
+        date: new Date().toISOString().slice(0, 10),
+        durationMinutes: Math.max(3, state.stagedMcqs.length * 2),
+        questions: [...state.stagedMcqs]
+      });
+
+      state.stagedMcqs = [];
+      document.getElementById('staged-mcq-count').textContent = '0';
+      e.target.reset();
+      applyFilters();
+      renderAdminLibraryList();
+      await persistState(true);
+      showToast('Published quiz block.');
+    }
+
+    // AD CAMPAIGNS
+    async function handleSaveAdCampaign(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-ad-id').value.trim();
+      const title = document.getElementById('ad-title-in').value.trim();
+      const sponsor = document.getElementById('ad-sponsor-in').value.trim();
+      const placement = document.getElementById('ad-placement-in').value;
+      const desc = document.getElementById('ad-desc-in').value.trim();
+      const link = document.getElementById('ad-link-in').value.trim();
+      const ratePkr = Number(document.getElementById('ad-rate-in').value || 0);
+      const imageUrl = document.getElementById('ad-img-in').value.trim();
+
+      if (editId) {
+        const idx = state.ads.findIndex(a => a.id === editId);
+        if (idx !== -1) {
+          state.ads[idx] = { ...state.ads[idx], title, sponsor, placement, desc, link, ratePkr, imageUrl };
+        }
+        cancelEditAd();
+        showToast('Updated ad campaign.');
+      } else {
+        state.ads.unshift({
+          id: 'ad-' + Date.now(),
+          title, sponsor, placement, desc, link, ratePkr, imageUrl,
+          views: 0,
+          clicks: 0,
+          earnedPkr: 0,
+          active: true
+        });
+        showToast('Ad campaign active.');
+      }
+
+      e.target.reset();
+      renderTopAdBanner();
+      applyFilters();
+      renderAdminAdsList();
+      await persistState(true);
+    }
+
+    function startEditAd(id) {
+      const ad = state.ads.find(a => a.id === id);
+      if (!ad) return;
+      document.getElementById('edit-ad-id').value = ad.id;
+      document.getElementById('ad-title-in').value = ad.title;
+      document.getElementById('ad-sponsor-in').value = ad.sponsor;
+      document.getElementById('ad-placement-in').value = ad.placement;
+      document.getElementById('ad-desc-in').value = ad.desc;
+      document.getElementById('ad-link-in').value = ad.link || '';
+      document.getElementById('ad-rate-in').value = ad.ratePkr || 0;
+      document.getElementById('ad-img-in').value = ad.imageUrl || '';
+      document.getElementById('ad-form-heading').textContent = 'Edit Ad Campaign';
+      document.getElementById('save-ad-submit-btn').textContent = 'Save Ad Changes';
+      document.getElementById('cancel-edit-ad-btn').classList.remove('hidden');
+    }
+
+    function cancelEditAd() {
+      document.getElementById('edit-ad-id').value = '';
+      document.getElementById('ad-form-heading').textContent = 'Create & Run Ad Campaign';
+      document.getElementById('save-ad-submit-btn').textContent = 'Run Ad Campaign';
+      document.getElementById('cancel-edit-ad-btn').classList.add('hidden');
+    }
+
+    async function toggleAdStatus(id) {
+      const ad = state.ads.find(a => a.id === id);
+      if (!ad) return;
+      ad.active = !ad.active;
+      renderTopAdBanner();
+      applyFilters();
+      renderAdminAdsList();
+      await persistState(true);
+    }
+
+    async function deleteAdCampaign(id) {
+      state.ads = state.ads.filter(a => a.id !== id);
+      renderTopAdBanner();
+      applyFilters();
+      renderAdminAdsList();
+      await persistState(true);
+    }
+
+    function renderAdminAdsList() {
+      const container = document.getElementById('admin-ads-list');
+      if (state.ads.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">No ad campaigns yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.ads.map(ad => `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded font-extrabold ${ad.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${ad.active ? 'ACTIVE' : 'PAUSED'}
+              </span>
+              <span class="font-bold text-amber-600">${escapeHtml(ad.sponsor)}</span>
+              <span class="text-slate-400">• ${escapeHtml(ad.placement)}</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">${escapeHtml(ad.title)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              Views: <strong>${ad.views || 0}</strong> • Clicks: <strong>${ad.clicks || 0}</strong> • Earned: <strong class="text-emerald-600">Rs. ${(ad.earnedPkr || 0).toLocaleString()}</strong>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="startEditAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Edit</button>
+            <button type="button" onclick="toggleAdStatus('${ad.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${ad.active ? 'bg-amber-100 text-amber-800' : 'bg-emerald-600 text-white'}">
+              ${ad.active ? 'Pause' : 'Run'}
+            </button>
+            <button type="button" onclick="deleteAdCampaign('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-xs font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // LIBRARY, PAYMENT SETTINGS & RESET
+    async function handleSavePaymentSettings(e) {
+      e.preventDefault();
+      state.paymentSettings.unlockCode = document.getElementById('pay-unlock-code-in').value.trim();
+      state.paymentSettings.defaultPrice = Number(document.getElementById('pay-default-price-in').value || 0);
+      state.paymentSettings.instructions = document.getElementById('pay-instructions-in').value;
+      await persistState(true);
+      showToast('Saved payment settings.');
+    }
+
+    async function clearStarterItems() {
+      state.materials = state.materials.filter(m => !m.isStarter);
+      state.quizzes = state.quizzes.filter(q => !q.isStarter);
+      applyFilters();
+      renderAdminLibraryList();
+      await persistState(true);
+      showToast('Cleared starter items.');
+    }
+
+    async function resetRealCounters() {
+      state.realStats = {
+        materialOpens: 0,
+        quizStarts: 0,
+        adViews: 0,
+        adClicks: 0,
+        adEarningsPkr: 0,
+        paidUnlocksCount: 0,
+        paidEarningsPkr: 0
+      };
+      state.ads = state.ads.map(a => ({ ...a, views: 0, clicks: 0, earnedPkr: 0 }));
+      renderAdminAdsList();
+      await persistState(true);
+      showToast('All real counters reset to 0.');
+    }
+
+    function renderAdminLibraryList() {
+      const list = document.getElementById('admin-library-list');
+      const all = [
+        ...state.materials.map(m => ({ ...m, kind: 'mat' })),
+        ...state.quizzes.map(q => ({ id: q.id, title: q.title, category: q.category, type: 'Quiz', monetization: q.monetization, kind: 'quiz' }))
+      ];
+
+      if (all.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500">Catalog is empty.</p>`;
+        return;
+      }
+
+      list.innerHTML = all.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span class="font-extrabold text-emerald-600">${escapeHtml(item.category)}</span> •
+              <span>${escapeHtml(item.type)}</span> •
+              <span class="font-bold uppercase text-amber-600">${escapeHtml(item.monetization)}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${item.kind === 'mat' ? `<button type="button" onclick="startEditMaterial('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Edit</button>` : ''}
+            <button type="button" onclick="deletePortalBlock('${item.id}', '${item.kind}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-xs font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function deletePortalBlock(id, kind) {
+      if (kind === 'quiz') state.quizzes = state.quizzes.filter(q => q.id !== id);
+      else state.materials = state.materials.filter(m => m.id !== id);
+      applyFilters();
+      renderAdminLibraryList();
+      await persistState(true);
+      showToast('Deleted block.');
+    }
+
+    function updateAdminStats() {
+      const totalOpens = (state.realStats.materialOpens || 0) + (state.realStats.quizStarts || 0);
+      document.getElementById('stat-real-opens').textContent = totalOpens.toLocaleString();
+      document.getElementById('stat-real-ad-activity').textContent = `${(state.realStats.adViews || 0).toLocaleString()} / ${(state.realStats.adClicks || 0).toLocaleString()}`;
+      document.getElementById('stat-real-ad-earnings').textContent = `Rs. ${(state.realStats.adEarningsPkr || 0).toLocaleString()}`;
+      document.getElementById('stat-real-paid-earnings').textContent = `Rs. ${(state.realStats.paidEarningsPkr || 0).toLocaleString()}`;
+    }
+
+    function exportBackupJson() {
+      const data = JSON.stringify({
+        materials: state.materials,
+        quizzes: state.quizzes,
+        ads: state.ads,
+        paymentSettings: state.paymentSettings,
+        realStats: state.realStats
+      }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `all-in-one-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function importBackupJson(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed.materials)) state.materials = parsed.materials;
+        if (Array.isArray(parsed.quizzes)) state.quizzes = parsed.quizzes;
+        if (Array.isArray(parsed.ads)) state.ads = parsed.ads;
+        if (parsed.paymentSettings) state.paymentSettings = { ...state.paymentSettings, ...parsed.paymentSettings };
+        if (parsed.realStats) state.realStats = { ...state.realStats, ...parsed.realStats };
+        syncAdminInputsFromState();
+        renderTopAdBanner();
+        applyFilters();
+        renderAdminAdsList();
+        renderAdminLibraryList();
+        await persistState(true);
+        showToast('Imported JSON backup.');
+      } catch (err) {
+        showToast('❌ Invalid JSON file.');
+      }
+      e.target.value = '';
+    }
+
+    // UTILITIES
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700/60 transition-all';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
