@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="OwKcboiBanlz9wsKsRRD8_zeS4Pv5JNW_t98MhNv57Y" />
+  <title>All In ONE — Pakistan Test Prep & Job Portal</title>
+  <meta name="description" content="All In ONE is an educational and job preparation portal for Pakistani students covering FPSC, PPSC, SPSC, BPSC, SIBA, NTS, STS, PTS, FIA, NCCIA, ICT Police, teaching exams, and Class 6 Science." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ef;
+      --primary: #0f4c81;
+      --primary-dark: #093358;
+      --accent: #0d9488;
+      --gold: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius: 14px;
+      --font-scale: 1;
+    }
+    body.dark {
+      --bg: #0b1220;
+      --surface: #131c31;
+      --surface-2: #1a2640;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263554;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #171717;
+      --text: #ffffff;
+      --muted: #e5e5e5;
+      --border: #facc15;
+      --primary: #facc15;
+      --primary-dark: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    /* Top Accessibility & Mode Bar */
+    .top-bar {
+      background: #092642;
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .top-bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pill-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-btn:hover, .pill-btn.active { background: #0d9488; border-color: #0d9488; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f4c81, #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+    .brand-title h1 { font-size: 20px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .brand-title span { font-size: 12px; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-links button {
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .nav-links button:hover { color: var(--primary); }
+
+    .vip-toggle-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .mode-badge.vip { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+
+    /* Container & Hero */
+    .container { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+    .hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #0b3a63 60%, #0d9488 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: 22px; margin-bottom: 6px; }
+    .hero p { opacity: 0.92; font-size: 14px; max-width: 780px; }
+
+    /* Ad Banner Slot */
+    .ad-slot {
+      background: var(--surface);
+      border: 1px dashed #94a3b8;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ad-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Search & Filters */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 8px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    body.dark .chip.active, body.high-contrast .chip.active { color: #0b1220; }
+
+    /* Unified Multi-Column Block Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .badge.general { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .badge.access-both { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .badge.access-ad { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .badge.access-paid { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+
+    .card h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .card-thumb {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    body.dark .btn-primary, body.high-contrast .btn-primary { color: #0b1220; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-gold { background: #f59e0b; color: #111827; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Policy & Footer Section (AdSense Compliance) */
+    .info-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (min-width: 820px) { .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .info-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .info-card h4 { font-size: 15px; margin-bottom: 6px; color: var(--primary); }
+    .info-card p { font-size: 13px; color: var(--muted); }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Admin Tabs & Stats */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .admin-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-box small { color: var(--muted); font-size: 11.5px; display: block; }
+    .stat-box strong { font-size: 18px; color: var(--primary); }
+
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .file-drop {
+      border: 2px dashed var(--primary);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .quiz-opt.selected { border-color: var(--primary); background: rgba(15, 76, 129, 0.14); font-weight: 700; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+  </style>
+</head>
+<body>
+  <!-- Accessibility Bar -->
+  <div class="top-bar" role="region" aria-label="Accessibility Controls">
+    <div class="top-bar-group">
+      <span>Accessibility:</span>
+      <button class="pill-btn" onclick="setFontScale(0.92)">A-</button>
+      <button class="pill-btn" onclick="setFontScale(1)">A</button>
+      <button class="pill-btn" onclick="setFontScale(1.15)">A+</button>
+      <button class="pill-btn" id="btnDark" onclick="toggleTheme('dark')">Dark Mode</button>
+      <button class="pill-btn" id="btnContrast" onclick="toggleTheme('high-contrast')">High Contrast</button>
+    </div>
+    <div class="top-bar-group">
+      <span id="cloudStatusTop">Live Portal Ready</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" id="brandLogo" title="All In ONE">
+        <div class="brand-logo">A1</div>
+        <div class="brand-title">
+          <h1>All In ONE</h1>
+          <span>Pakistan Competitive Exams &amp; Job Portal</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button onclick="openPolicyModal('about')">About</button>
+        <button onclick="openPolicyModal('privacy')">Privacy Policy</button>
+        <button onclick="openPolicyModal('disclaimer')">Disclaimer</button>
+        <button onclick="openPolicyModal('contact')">Contact</button>
+      </div>
+
+      <div class="vip-toggle-box">
+        <span class="mode-badge" id="userModeBadge">Free Mode (Ad-Supported)</span>
+        <button class="btn btn-gold btn-sm" id="vipHeaderBtn" onclick="openVipModal()">Upgrade to VIP (Ad-Free)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h2>All Test Agencies, Books, Notes, Past Papers &amp; Quizzes in One Place</h2>
+      <p>Structured study resources, job updates, grammar &amp; CSS guides, and Class 6 Science notes for students across Pakistan. Access free ad-supported materials or unlock paid/VIP resources.</p>
+    </section>
+
+    <!-- Dynamic Top Leaderboard / Google AdSense Slot -->
+    <div id="topAdContainer"></div>
+
+    <!-- Search & Filters -->
+    <section class="filter-panel" aria-label="Filters">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="input" placeholder="Search job ads, books, notes, past papers, or quizzes..." oninput="renderGrid()" />
+        <button class="btn btn-outline" onclick="resetFilters()">Reset</button>
+      </div>
+
+      <div class="filter-label">1. Select Testing Agency / Force</div>
+      <div class="chip-wrap" id="agencyChips"></div>
+
+      <div class="filter-label">2. Filter by Block Type</div>
+      <div class="chip-wrap" id="typeChips"></div>
+    </section>
+
+    <!-- Unified Multi-Column Block Grid -->
+    <section id="gridContainer" class="grid" aria-live="polite"></section>
+
+    <!-- Visible About, Privacy & Disclaimer Cards for AdSense Readiness -->
+    <section class="info-section" aria-label="Portal Information and Policies">
+      <h3>Portal Overview, Privacy &amp; Editorial Standards</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>About All In ONE</h4>
+          <p>All In ONE is an independent educational study and recruitment preparation portal designed to help Pakistani students and test aspirants organize notes, practice MCQs, review syllabus topics, and track public job announcements cleanly on mobile and desktop.</p>
+        </div>
+        <div class="info-card">
+          <h4>Privacy &amp; Cookies</h4>
+          <p>We respect visitor privacy. Browser storage and third-party advertising partners (such as Google AdSense once enabled) may use cookies or similar technologies to deliver relevant non-intrusive ads and remember display preferences.</p>
+        </div>
+        <div class="info-card">
+          <h4>Official Source Disclaimer</h4>
+          <p>All In ONE is an independent study portal and is not an official government or testing-agency website. Candidates should always verify official eligibility criteria, closing dates, and roll-number slips from respective official portals.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <button onclick="openPolicyModal('about')">About Us</button>
+      <button onclick="openPolicyModal('privacy')">Privacy Policy</button>
+      <button onclick="openPolicyModal('terms')">Terms of Use</button>
+      <button onclick="openPolicyModal('disclaimer')">Disclaimer</button>
+      <button onclick="openPolicyModal('contact')">Contact</button>
+    </div>
+    <div>&copy; 2026 All In ONE Study &amp; Job Portal. All rights reserved.</div>
+  </footer>
+
+  <!-- Policy / Info Modal -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="policyTitle">Information</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('policyModal')">Close &times;</button>
+      </div>
+      <div id="policyBody" style="font-size:14px;line-height:1.65;"></div>
+    </div>
+  </div>
+
+  <!-- Reader / Quiz / Unlock Modal -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="viewerTitle">Material</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('viewerModal')">Close &times;</button>
+      </div>
+      <div id="viewerBody"></div>
+    </div>
+  </div>
+
+  <!-- VIP Payment Modal -->
+  <div class="modal-backdrop" id="vipModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <h3>VIP / Paid Access Activation</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('vipModal')">Close &times;</button>
+      </div>
+      <div id="vipModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Owner Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>Owner Verification</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminLoginModal')">Close &times;</button>
+      </div>
+      <form onsubmit="verifyAdmin(event)">
+        <div class="form-group">
+          <label for="adminPassInput">Enter Owner Password</label>
+          <input type="password" id="adminPassInput" class="input" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" style="max-width:920px;">
+      <div class="modal-header">
+        <div>
+          <h3>All In ONE — Owner Admin Panel</h3>
+          <small style="color:var(--muted);">Real Counters • Gallery/PDF Upload • Ad Campaigns &amp; AdSense • Firebase Live Sync</small>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Logout</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('adminModal')">Close &times;</button>
+        </div>
+      </div>
+
+      <!-- Real Counters -->
+      <div class="admin-stats" id="adminStats"></div>
+
+      <!-- Admin Tabs -->
+      <div class="tab-row">
+        <button class="btn btn-primary btn-sm" onclick="switchAdminTab('upload')">+ Upload Material / Quiz</button>
+        <button class="btn btn-outline btn-sm" onclick="switchAdminTab('manage')">Manage Uploaded Items</button>
+        <button class="btn btn-outline btn-sm" onclick="switchAdminTab('ads')">Ad Run / AdSense Setup</button>
+        <button class="btn btn-outline btn-sm" onclick="switchAdminTab('cloud')">Live Cloud Sync (Firebase)</button>
+        <button class="btn btn-outline btn-sm" onclick="switchAdminTab('settings')">Payment &amp; Library Settings</button>
+      </div>
+
+      <!-- Tab 1: Upload -->
+      <div id="tab-upload">
+        <form onsubmit="handleUpload(event)">
+          <div class="form-group">
+            <label>Select File from Gallery / Device (PDF, Image, Book, Doc — Optional)</label>
+            <div class="file-drop" onclick="document.getElementById('fileInput').click()">
+              <strong>Choose File from Gallery / Phone Storage</strong>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px;">Supports PDF, JPG, PNG, WEBP, TXT, DOC. No link or text paste required when file is selected.</p>
+              <input type="file" id="fileInput" accept=".pdf,image/*,.txt,.doc,.docx" style="display:none;" onchange="handleFileSelect(event)" />
+            </div>
+            <div id="filePreviewBox" style="margin-top:8px;"></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+            <div class="form-group">
+              <label for="upTitle">Title *</label>
+              <input type="text" id="upTitle" class="input" placeholder="e.g., English Grammar Complete Notes" required />
+            </div>
+
+            <div class="form-group">
+              <label for="upType">Block Type *</label>
+              <select id="upType" class="input" onchange="onUploadTypeChange()">
+                <option value="Books">Books (General — All Tests)</option>
+                <option value="Notes">Notes (General — All Tests)</option>
+                <option value="Job Advertisement">Job Advertisement</option>
+                <option value="Past Papers">Past Papers</option>
+                <option value="PDF">PDF Document</option>
+                <option value="Quiz">Interactive MCQ Quiz</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="agencyFieldGroup" style="display:none;">
+              <label for="upAgency">Testing Agency / Force *</label>
+              <select id="upAgency" class="input"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="upMonetization">Monetization Option *</label>
+              <select id="upMonetization" class="input">
+                <option value="both">Both (Free with Ad OR Paid VIP)</option>
+                <option value="ad">Sirf Ad (Free via Sponsored Ad)</option>
+                <option value="paid">Sirf Paid (VIP / Paid Only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="priceFieldGroup">
+            <label for="upPrice">Paid Price in PKR (if Paid / Both)</label>
+            <input type="number" id="upPrice" class="input" value="200" min="0" />
+          </div>
+
+          <div class="form-group">
+            <label for="upSummary">Short Description (Optional)</label>
+            <input type="text" id="upSummary" class="input" placeholder="Brief summary for students..." />
+          </div>
+
+          <div class="form-group" id="contentTextGroup">
+            <label for="upContent">Full Text / Notes Content (Optional if file uploaded)</label>
+            <textarea id="upContent" class="input" rows="4" placeholder="Paste text notes or job details here (optional)..."></textarea>
+          </div>
+
+          <div class="form-group" id="externalLinkGroup">
+            <label for="upLink">External Google Drive / PDF Link (Optional — for large files &gt;8MB)</label>
+            <input type="url" id="upLink" class="input" placeholder="https://drive.google.com/..." />
+          </div>
+
+          <!-- Quiz Builder Section -->
+          <div id="quizBuilderGroup" style="display:none;background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong>Quiz Questions (MCQs)</strong>
+              <button type="button" class="btn btn-accent btn-sm" onclick="addQuizQuestionRow()">+ Add Question</button>
+            </div>
+            <div id="quizQuestionsList"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Publish Live Now</button>
+        </form>
+      </div>
+
+      <!-- Tab 2: Manage Items -->
+      <div id="tab-manage" style="display:none;">
+        <div id="manageItemsList"></div>
+      </div>
+
+      <!-- Tab 3: Ad Campaigns & Google AdSense -->
+      <div id="tab-ads" style="display:none;">
+        <div style="background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:14px;">
+          <h4 style="margin-bottom:8px;">Google AdSense Publisher Configuration</h4>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+            Once your AdSense account/site is ready, paste your Publisher ID (e.g., <code>ca-pub-XXXXXXXXXXXXXXXX</code>) or ad unit slot ID here to enable AdSense script/slot support.
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+            <div class="form-group">
+              <label for="adsensePubInput">AdSense Publisher ID (ca-pub-...)</label>
+              <input type="text" id="adsensePubInput" class="input" placeholder="ca-pub-0000000000000000" />
+            </div>
+            <div class="form-group">
+              <label for="adsenseSlotInput">Banner Ad Slot ID (Optional)</label>
+              <input type="text" id="adsenseSlotInput" class="input" placeholder="1234567890" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveAdsenseConfig()">Save AdSense Settings</button>
+        </div>
+
+        <form onsubmit="handleAddAd(event)" style="background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:14px;">
+          <h4 style="margin-bottom:10px;">Create &amp; Run Custom / Sponsored Ad Campaign</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+            <div class="form-group">
+              <label>Ad Title / Sponsor Name *</label>
+              <input type="text" id="adTitle" class="input" placeholder="e.g., FPSC & SPSC Crash Batch" required />
+            </div>
+            <div class="form-group">
+              <label>Placement *</label>
+              <select id="adPlacement" class="input">
+                <option value="top">Top Leaderboard Banner</option>
+                <option value="grid">In-Grid Sponsored Block</option>
+                <option value="gate">5-Second Unlock Gate Ad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Destination Link (WhatsApp / Site) *</label>
+              <input type="url" id="adUrl" class="input" placeholder="https://wa.me/92300..." required />
+            </div>
+            <div class="form-group">
+              <label>Sponsor Deal / Rate (PKR)</label>
+              <input type="number" id="adRate" class="input" value="0" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ad Message *</label>
+            <input type="text" id="adDesc" class="input" placeholder="Short promotional line..." required />
+          </div>
+          <button type="submit" class="btn btn-accent">Launch Ad Campaign</button>
+        </form>
+        <div id="adsList"></div>
+      </div>
+
+      <!-- Tab 4: Firebase Cloud Sync -->
+      <div id="tab-cloud" style="display:none;">
+        <div style="background:var(--surface-2);padding:16px;border-radius:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h4>Live Cloud Sync (Firebase Realtime Database)</h4>
+            <span class="status-pill" id="cloudBadge">Not Connected</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+            Paste your Firebase Realtime Database URL once (e.g., <code>https://all-in-one-84738-default-rtdb.firebaseio.com</code>). Every upload, quiz, and ad campaign will sync live to all students without editing HTML.
+          </p>
+          <div class="form-group">
+            <label for="firebaseUrlInput">Firebase Realtime Database URL</label>
+            <input type="url" id="firebaseUrlInput" class="input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-primary" onclick="connectAndPushCloud()">Connect &amp; Push Current Data to Cloud</button>
+            <button class="btn btn-accent" onclick="pullFromCloud(true)">Pull Latest Data from Cloud</button>
+            <button class="btn btn-outline" onclick="disconnectCloud()">Disconnect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Payment & Settings -->
+      <div id="tab-settings" style="display:none;">
+        <div style="background:var(--surface-2);padding:16px;border-radius:12px;margin-bottom:14px;">
+          <h4 style="margin-bottom:10px;">Payment Account &amp; VIP Unlock Code</h4>
+          <div class="form-group">
+            <label>JazzCash / EasyPaisa / Bank Details (Shown to Students Buying Paid/VIP)</label>
+            <textarea id="payDetailsInput" class="input" rows="3"></textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+            <div class="form-group">
+              <label>Full VIP Pass Fee (PKR)</label>
+              <input type="number" id="vipFeeInput" class="input" />
+            </div>
+            <div class="form-group">
+              <label>Student VIP Unlock Code (Give after payment)</label>
+              <input type="text" id="vipCodeInput" class="input" />
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="savePaymentSettings()">Save Payment Settings</button>
+        </div>
+
+        <div style="background:var(--surface-2);padding:16px;border-radius:12px;">
+          <h4 style="margin-bottom:8px;">Reset Counters or Library</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">All counters start at 0 and only increment on real student activity.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="resetRealCounters()">Reset Views &amp; Earnings to 0</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAllItems()">Clear All Uploaded Items</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = "Fayaz@110";
+    const AGENCIES = [
+      "All", "FPSC", "PPSC", "SPSC", "BPSC", "SIBA", "NTS",
+      "Sindh Testing Service (STS)", "Pakistan Testing Service (PTS)",
+      "FIA", "NCCIA", "ICT Police", "PST / JEST / SST"
+    ];
+    const BLOCK_TYPES = [
+      "All", "Job Advertisement", "Notes", "Books", "PDF", "Past Papers", "Quiz"
+    ];
+
+    const DEFAULT_STATE = {
+      firebaseUrl: "https://all-in-one-84738-default-rtdb.firebaseio.com",
+      adsensePubId: "",
+      adsenseSlotId: "",
+      paymentDetails: "JazzCash / EasyPaisa: 0300-0000000 (Account Title: Fayaz Ahmed)\nSend payment screenshot on WhatsApp to receive your VIP Unlock Code.",
+      vipFee: 500,
+      vipCode: "VIP2026",
+      stats: { views: 0, adViews: 0, adClicks: 0, paidUnlocks: 0, revenuePkr: 0 },
+      items: [],
+      ads: []
+    };
+
+    let state = loadState();
+    let selectedAgency = "All";
+    let selectedType = "All";
+    let isVipUser = localStorage.getItem("aio_is_vip") === "true";
+    let unlockedIds = JSON.parse(localStorage.getItem("aio_unlocked_ids") || "[]");
+    let pendingUploadFile = null;
+    let logoClicks = 0;
+    let logoTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("aio_portal_state_v3");
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
+          items: Array.isArray(parsed.items) ? parsed.items : [],
+          ads: Array.isArray(parsed.ads) ? parsed.ads : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState(pushCloud = true) {
+      localStorage.setItem("aio_portal_state_v3", JSON.stringify(state));
+      if (pushCloud && state.firebaseUrl) {
+        pushToCloud();
+      }
+    }
+
+    function injectAdsenseScriptIfConfigured() {
+      if (!state.adsensePubId || !state.adsensePubId.startsWith("ca-pub-")) return;
+      if (document.getElementById("adsense-auto-script")) return;
+      const s = document.createElement("script");
+      s.id = "adsense-auto-script";
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(state.adsensePubId)}`;
+      document.head.appendChild(s);
+    }
+
+    function saveAdsenseConfig() {
+      state.adsensePubId = document.getElementById("adsensePubInput").value.trim();
+      state.adsenseSlotId = document.getElementById("adsenseSlotInput").value.trim();
+      saveState(true);
+      injectAdsenseScriptIfConfigured();
+      renderTopAd();
+      alert("AdSense settings saved.");
+    }
+
+    // Policy Modal for AdSense readiness
+    function openPolicyModal(kind) {
+      const titleEl = document.getElementById("policyTitle");
+      const bodyEl = document.getElementById("policyBody");
+      const map = {
+        about: {
+          title: "About All In ONE",
+          html: "<p>All In ONE is a mobile-friendly educational study portal built for students and competitive exam candidates across Pakistan. It organizes general books, study notes, past papers, interactive quizzes, and public job announcements in a structured format.</p>"
+        },
+        privacy: {
+          title: "Privacy Policy",
+          html: "<p>We value user privacy. All In ONE does not require account passwords from students to browse study materials. Local browser storage and third-party ad networks (such as Google AdSense once enabled) may store cookies or device identifiers to support site functionality and advertising.</p>"
+        },
+        terms: {
+          title: "Terms of Use",
+          html: "<p>Study materials and practice quizzes provided on All In ONE are intended for personal educational preparation. Users must not scrape, republish paid materials without permission, or engage in invalid/automated clicks on advertisements.</p>"
+        },
+        disclaimer: {
+          title: "Official Disclaimer",
+          html: "<p>All In ONE is an independent educational resource and is not affiliated with FPSC, PPSC, SPSC, BPSC, SIBA, NTS, STS, PTS, FIA, NCCIA, ICT Police, or any government department. Always confirm official announcements, syllabi, and deadlines on official agency websites.</p>"
+        },
+        contact: {
+          title: "Contact & Support",
+          html: "<p>For study material submissions, corrections, sponsored ad inquiries, or VIP unlock assistance, reach out via the portal administrator channels or WhatsApp contact listed in your payment/support instructions.</p>"
+        }
+      };
+      const entry = map[kind] || map.about;
+      titleEl.textContent = entry.title;
+      bodyEl.innerHTML = entry.html;
+      openModal("policyModal");
+    }
+
+    // Cloud Sync (Firebase Realtime Database REST)
+    function normalizeDbUrl(url) {
+      return url.trim().replace(/\/+$/, "") + "/all_in_one_portal.json";
+    }
+
+    async function pushToCloud() {
+      if (!state.firebaseUrl) return;
+      try {
+        const payload = {
+          adsensePubId: state.adsensePubId || "",
+          adsenseSlotId: state.adsenseSlotId || "",
+          paymentDetails: state.paymentDetails,
+          vipFee: state.vipFee,
+          vipCode: state.vipCode,
+          stats: state.stats,
+          items: state.items,
+          ads: state.ads,
+          updatedAt: Date.now()
+        };
+        const res = await fetch(normalizeDbUrl(state.firebaseUrl), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          document.getElementById("cloudStatusTop").textContent = "Live Cloud Synced";
+          updateCloudBadge();
+        }
+      } catch (err) {
+        console.warn("Cloud push skipped:", err);
+      }
+    }
+
+    async function pullFromCloud(notify = false) {
+      if (!state.firebaseUrl) return;
+      try {
+        const res = await fetch(normalizeDbUrl(state.firebaseUrl));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          state.adsensePubId = data.adsensePubId ?? state.adsensePubId;
+          state.adsenseSlotId = data.adsenseSlotId ?? state.adsenseSlotId;
+          state.paymentDetails = data.paymentDetails || state.paymentDetails;
+          state.vipFee = data.vipFee ?? state.vipFee;
+          state.vipCode = data.vipCode || state.vipCode;
+          state.stats = { ...state.stats, ...(data.stats || {}) };
+          state.items = Array.isArray(data.items) ? data.items : [];
+          state.ads = Array.isArray(data.ads) ? data.ads : [];
+          localStorage.setItem("aio_portal_state_v3", JSON.stringify(state));
+          injectAdsenseScriptIfConfigured();
+          renderAll();
+          document.getElementById("cloudStatusTop").textContent = "Live Cloud Connected";
+          updateCloudBadge();
+          if (notify) alert("Latest data pulled from Firebase Cloud!");
+        } else if (notify) {
+          alert("Connected to Firebase, no cloud records yet. Click 'Connect & Push Current Data to Cloud' first.");
+        }
+      } catch (err) {
+        if (notify) alert("Could not reach Firebase URL. Check internet or database rules.");
+      }
+    }
+
+    function connectAndPushCloud() {
+      const url = document.getElementById("firebaseUrlInput").value.trim();
+      if (!url || !url.startsWith("https://")) {
+        alert("Please enter a valid Firebase Realtime Database URL starting with https://");
+        return;
+      }
+      state.firebaseUrl = url;
+      saveState(true);
+      updateCloudBadge();
+      alert("Connected! Your uploads, quizzes, and ads are now syncing live to Firebase.");
+    }
+
+    function disconnectCloud() {
+      state.firebaseUrl = "";
+      saveState(false);
+      updateCloudBadge();
+      alert("Cloud sync disconnected.");
+    }
+
+    function updateCloudBadge() {
+      const badge = document.getElementById("cloudBadge");
+      const inp = document.getElementById("firebaseUrlInput");
+      if (inp) inp.value = state.firebaseUrl || "";
+      if (badge) {
+        if (state.firebaseUrl) {
+          badge.textContent = "Connected";
+          badge.style.background = "#dcfce7";
+          badge.style.color = "#166534";
+        } else {
+          badge.textContent = "Not Connected";
+          badge.style.background = "#fee2e2";
+          badge.style.color = "#991b1b";
+        }
+      }
+    }
+
+    // Accessibility
+    function setFontScale(scale) {
+      document.documentElement.style.setProperty("--font-scale", scale);
+    }
+    function toggleTheme(cls) {
+      if (cls === "dark") {
+        document.body.classList.remove("high-contrast");
+        document.body.classList.toggle("dark");
+      } else {
+        document.body.classList.remove("dark");
+        document.body.classList.toggle("high-contrast");
+      }
+    }
+
+    // Secret Owner Triggers
+    document.getElementById("brandLogo").addEventListener("click", () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        triggerAdminAccess();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") || (e.altKey && e.key.toLowerCase() === "a")) {
+        e.preventDefault();
+        triggerAdminAccess();
+      }
+    });
+    if (window.location.hash === "#admin") {
+      setTimeout(triggerAdminAccess, 250);
+    }
+
+    function triggerAdminAccess() {
+      if (sessionStorage.getItem("aio_admin_ok") === "1") {
+        openAdminStudio();
+      } else {
+        document.getElementById("adminPassInput").value = "";
+        openModal("adminLoginModal");
+      }
+    }
+
+    function verifyAdmin(e) {
+      e.preventDefault();
+      const val = document.getElementById("adminPassInput").value;
+      if (val === ADMIN_PASS) {
+        sessionStorage.setItem("aio_admin_ok", "1");
+        closeModal("adminLoginModal");
+        openAdminStudio();
+      } else {
+        alert("Incorrect owner password.");
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem("aio_admin_ok");
+      closeModal("adminModal");
+    }
+
+    function openAdminStudio() {
+      renderAdminStats();
+      renderManageItems();
+      renderAdsList();
+      updateCloudBadge();
+      document.getElementById("adsensePubInput").value = state.adsensePubId || "";
+      document.getElementById("adsenseSlotInput").value = state.adsenseSlotId || "";
+      document.getElementById("payDetailsInput").value = state.paymentDetails;
+      document.getElementById("vipFeeInput").value = state.vipFee;
+      document.getElementById("vipCodeInput").value = state.vipCode;
+      onUploadTypeChange();
+      openModal("adminModal");
+    }
+
+    function switchAdminTab(tab) {
+      ["upload", "manage", "ads", "cloud", "settings"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === tab) ? "block" : "none";
+      });
+      if (tab === "manage") renderManageItems();
+      if (tab === "ads") renderAdsList();
+    }
+
+    // Upload Logic (Smart Agency Hiding for Books & Notes + Direct Gallery/File Picker)
+    function onUploadTypeChange() {
+      const type = document.getElementById("upType").value;
+      const agencyGroup = document.getElementById("agencyFieldGroup");
+      const quizGroup = document.getElementById("quizBuilderGroup");
+      if (type === "Books" || type === "Notes") {
+        agencyGroup.style.display = "none";
+      } else {
+        agencyGroup.style.display = "block";
+      }
+      quizGroup.style.display = (type === "Quiz") ? "block" : "none";
+      if (type === "Quiz" && document.getElementById("quizQuestionsList").children.length === 0) {
+        addQuizQuestionRow();
+      }
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const previewBox = document.getElementById("filePreviewBox");
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement("canvas");
+            const maxW = 1100;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            pendingUploadFile = { name: file.name, mime: "image/jpeg", dataUrl };
+            previewBox.innerHTML = `<div style="display:flex;align-items:center;gap:10px;background:var(--surface-2);padding:8px;border-radius:10px;">
+              <img src="${dataUrl}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;" />
+              <div style="flex:1;font-size:13px;"><strong>${file.name}</strong><br/><span style="color:var(--success);">Gallery image ready</span></div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearPendingFile()">Remove</button>
+            </div>`;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        if (file.size > 7 * 1024 * 1024) {
+          alert("For files larger than 7 MB, please upload to Google Drive and paste the link in the External Link box below.");
+          e.target.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          pendingUploadFile = { name: file.name, mime: file.type || "application/pdf", dataUrl: ev.target.result };
+          previewBox.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:8px 12px;border-radius:10px;font-size:13px;">
+            <span><strong>${file.name}</strong> (${Math.round(file.size/1024)} KB) — Ready</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearPendingFile()">Remove</button>
+          </div>`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearPendingFile() {
+      pendingUploadFile = null;
+      document.getElementById("fileInput").value = "";
+      document.getElementById("filePreviewBox").innerHTML = "";
+    }
+
+    function addQuizQuestionRow() {
+      const container = document.getElementById("quizQuestionsList");
+      const idx = container.children.length + 1;
+      const div = document.createElement("div");
+      div.className = "quiz-q-item";
+      div.style.cssText = "background:var(--surface);border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:8px;";
+      div.innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong>Question #${idx}</strong>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.quiz-q-item').remove()">Remove</button>
+        </div>
+        <input type="text" class="input q-text" placeholder="Question statement" style="margin-bottom:6px;" required />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+          <input type="text" class="input q-opt0" placeholder="Option A" required />
+          <input type="text" class="input q-opt1" placeholder="Option B" required />
+          <input type="text" class="input q-opt2" placeholder="Option C" required />
+          <input type="text" class="input q-opt3" placeholder="Option D" required />
+        </div>
+        <select class="input q-ans">
+          <option value="0">Correct Answer: Option A</option>
+          <option value="1">Correct Answer: Option B</option>
+          <option value="2">Correct Answer: Option C</option>
+          <option value="3">Correct Answer: Option D</option>
+        </select>
+      `;
+      container.appendChild(div);
+    }
+
+    function handleUpload(e) {
+      e.preventDefault();
+      const title = document.getElementById("upTitle").value.trim();
+      const type = document.getElementById("upType").value;
+      const isGeneral = (type === "Books" || type === "Notes");
+      const agency = isGeneral ? "General (All Tests)" : document.getElementById("upAgency").value;
+      const monetization = document.getElementById("upMonetization").value;
+      const price = Number(document.getElementById("upPrice").value) || 0;
+      const summary = document.getElementById("upSummary").value.trim();
+      const content = document.getElementById("upContent").value.trim();
+      const externalLink = document.getElementById("upLink").value.trim();
+
+      let quiz = [];
+      if (type === "Quiz") {
+        document.querySelectorAll(".quiz-q-item").forEach(row => {
+          quiz.push({
+            q: row.querySelector(".q-text").value.trim(),
+            options: [
+              row.querySelector(".q-opt0").value.trim(),
+              row.querySelector(".q-opt1").value.trim(),
+              row.querySelector(".q-opt2").value.trim(),
+              row.querySelector(".q-opt3").value.trim()
+            ],
+            answer: Number(row.querySelector(".q-ans").value)
+          });
+        });
+      }
+
+      if (!pendingUploadFile && !content && !externalLink && quiz.length === 0) {
+        alert("Please select a file from gallery/device, enter text content, paste a link, or add quiz questions.");
+        return;
+      }
+
+      const newItem = {
+        id: "item_" + Date.now(),
+        title,
+        type,
+        agency,
+        isGeneral,
+        monetization,
+        price,
+        summary,
+        content,
+        externalLink,
+        file: pendingUploadFile,
+        quiz,
+        views: 0,
+        createdAt: new Date().toLocaleDateString("en-PK")
+      };
+
+      state.items.unshift(newItem);
+      saveState(true);
+      e.target.reset();
+      clearPendingFile();
+      document.getElementById("quizQuestionsList").innerHTML = "";
+      onUploadTypeChange();
+      renderAll();
+      renderAdminStats();
+      alert("Published successfully! Live for all students.");
+    }
+
+    function deleteItem(id) {
+      if (!confirm("Delete this item?")) return;
+      state.items = state.items.filter(i => i.id !== id);
+      saveState(true);
+      renderAll();
+      renderManageItems();
+      renderAdminStats();
+    }
+
+    // Ads Management
+    function handleAddAd(e) {
+      e.preventDefault();
+      const ad = {
+        id: "ad_" + Date.now(),
+        title: document.getElementById("adTitle").value.trim(),
+        placement: document.getElementById("adPlacement").value,
+        url: document.getElementById("adUrl").value.trim(),
+        desc: document.getElementById("adDesc").value.trim(),
+        rate: Number(document.getElementById("adRate").value) || 0,
+        active: true,
+        impressions: 0,
+        clicks: 0
+      };
+      state.ads.unshift(ad);
+      if (ad.rate > 0) state.stats.revenuePkr += ad.rate;
+      saveState(true);
+      e.target.reset();
+      renderAll();
+      renderAdsList();
+      renderAdminStats();
+      alert("Ad Campaign launched!");
+    }
+
+    function toggleAd(id) {
+      const ad = state.ads.find(a => a.id === id);
+      if (ad) {
+        ad.active = !ad.active;
+        saveState(true);
+        renderAll();
+        renderAdsList();
+      }
+    }
+
+    function deleteAd(id) {
+      state.ads = state.ads.filter(a => a.id !== id);
+      saveState(true);
+      renderAll();
+      renderAdsList();
+    }
+
+    function trackAdClick(id) {
+      const ad = state.ads.find(a => a.id === id);
+      if (ad) {
+        ad.clicks = (ad.clicks || 0) + 1;
+        state.stats.adClicks = (state.stats.adClicks || 0) + 1;
+        saveState(true);
+      }
+    }
+
+    // Student Viewing, Ad Gate & Paid Unlock
+    function openItem(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+
+      item.views = (item.views || 0) + 1;
+      state.stats.views = (state.stats.views || 0) + 1;
+      saveState(true);
+
+      const alreadyUnlocked = isVipUser || unlockedIds.includes(item.id);
+      if (alreadyUnlocked) {
+        showItemContent(item);
+        return;
+      }
+
+      document.getElementById("viewerTitle").textContent = item.title;
+      const body = document.getElementById("viewerBody");
+
+      let html = `<p style="margin-bottom:12px;">${item.summary || "Choose your preferred access option below:"}</p>`;
+
+      if (item.monetization === "both" || item.monetization === "ad") {
+        const gateAd = state.ads.find(a => a.active && a.placement === "gate") || state.ads.find(a => a.active);
+        html += `
+          <div style="background:var(--surface-2);border:1px solid var(--border);padding:14px;border-radius:12px;margin-bottom:12px;">
+            <strong>Option 1: Free Access (Watch Sponsored Ad — 5 Seconds)</strong>
+            ${gateAd ? `<div style="margin:8px 0;padding:10px;background:var(--surface);border-radius:8px;border:1px dashed var(--primary);">
+              <span class="ad-tag">Sponsored</span> <strong>${gateAd.title}</strong>: ${gateAd.desc}
+              <a href="${gateAd.url}" target="_blank" onclick="trackAdClick('${gateAd.id}')" style="margin-left:8px;font-weight:700;">Visit &rarr;</a>
+            </div>` : ""}
+            <button class="btn btn-accent" id="adUnlockBtn" onclick="startAdCountdown('${item.id}')">Watch Ad &amp; Open Free</button>
+          </div>
+        `;
+      }
+
+      if (item.monetization === "both" || item.monetization === "paid") {
+        html += `
+          <div style="background:#fefce8;color:#713f12;border:1px solid #fde047;padding:14px;border-radius:12px;">
+            <strong>Option 2: Paid / VIP Instant Access (PKR ${item.price || state.vipFee})</strong>
+            <p style="font-size:13px;margin:6px 0;white-space:pre-line;">${state.paymentDetails}</p>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <input type="text" id="itemVipCode" class="input" placeholder="Enter Unlock Code" />
+              <button class="btn btn-gold" onclick="verifyUnlockCode('${item.id}', ${item.price || state.vipFee})">Unlock</button>
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = html;
+      openModal("viewerModal");
+    }
+
+    function startAdCountdown(id) {
+      const btn = document.getElementById("adUnlockBtn");
+      btn.disabled = true;
+      let sec = 5;
+      state.stats.adViews = (state.stats.adViews || 0) + 1;
+      saveState(true);
+      btn.textContent = `Please wait ${sec}s...`;
+      const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          btn.textContent = `Please wait ${sec}s...`;
+        } else {
+          clearInterval(timer);
+          unlockedIds.push(id);
+          localStorage.setItem("aio_unlocked_ids", JSON.stringify(unlockedIds));
+          const item = state.items.find(i => i.id === id);
+          if (item) showItemContent(item);
+        }
+      }, 1000);
+    }
+
+    function verifyUnlockCode(id, amount) {
+      const code = document.getElementById("itemVipCode").value.trim();
+      if (code && code.toLowerCase() === state.vipCode.toLowerCase()) {
+        isVipUser = true;
+        localStorage.setItem("aio_is_vip", "true");
+        state.stats.paidUnlocks = (state.stats.paidUnlocks || 0) + 1;
+        state.stats.revenuePkr = (state.stats.revenuePkr || 0) + Number(amount || 0);
+        saveState(true);
+        updateUserModeUI();
+        renderAll();
+        if (id === "FULL_VIP") {
+          closeModal("vipModal");
+          alert("VIP Ad-Free Mode Activated!");
+        } else {
+          const item = state.items.find(i => i.id === id);
+          if (item) showItemContent(item);
+        }
+      } else {
+        alert("Invalid unlock code. Please contact admin after payment.");
+      }
+    }
+
+    function showItemContent(item) {
+      document.getElementById("viewerTitle").textContent = item.title;
+      const body = document.getElementById("viewerBody");
+      let html = `<div style="margin-bottom:10px;"><span class="badge">${item.type}</span> <span class="badge general">${item.agency}</span></div>`;
+
+      if (item.file) {
+        if (item.file.mime.startsWith("image/")) {
+          html += `<img src="${item.file.dataUrl}" alt="${item.title}" style="width:100%;border-radius:12px;margin-bottom:12px;border:1px solid var(--border);" />
+                   <a href="${item.file.dataUrl}" download="${item.file.name}" class="btn btn-primary" style="margin-bottom:12px;">Download Image</a>`;
+        } else if (item.file.mime === "application/pdf") {
+          html += `<iframe src="${item.file.dataUrl}" style="width:100%;height:460px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;"></iframe>
+                   <a href="${item.file.dataUrl}" download="${item.file.name}" class="btn btn-primary" style="margin-bottom:12px;">Download PDF</a>`;
+        } else {
+          html += `<a href="${item.file.dataUrl}" download="${item.file.name}" class="btn btn-primary" style="margin-bottom:12px;">Download ${item.file.name}</a>`;
+        }
+      }
+
+      if (item.externalLink) {
+        html += `<div style="margin-bottom:12px;"><a href="${item.externalLink}" target="_blank" class="btn btn-accent">Open / Download External File</a></div>`;
+      }
+
+      if (item.content) {
+        html += `<div style="background:var(--surface-2);padding:14px;border-radius:12px;white-space:pre-line;margin-bottom:12px;">${item.content}</div>`;
+      }
+
+      if (item.quiz && item.quiz.length > 0) {
+        html += `<div id="quizPlayArea"></div>`;
+        body.innerHTML = html;
+        renderQuizRunner(item);
+      } else {
+        body.innerHTML = html;
+      }
+      openModal("viewerModal");
+    }
+
+    function renderQuizRunner(item) {
+      const area = document.getElementById("quizPlayArea");
+      let html = `<h4 style="margin:10px 0;">Interactive Practice Quiz (${item.quiz.length} Questions)</h4>`;
+      item.quiz.forEach((q, qi) => {
+        html += `<div style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:10px;" data-qi="${qi}">
+          <p style="font-weight:700;margin-bottom:8px;">Q${qi+1}. ${q.q}</p>
+          ${q.options.map((opt, oi) => `<button type="button" class="quiz-opt" onclick="selectQuizOpt(this, ${qi}, ${oi})">${String.fromCharCode(65+oi)}) ${opt}</button>`).join("")}
+        </div>`;
+      });
+      html += `<button class="btn btn-primary" onclick="gradeQuiz('${item.id}')">Submit Quiz &amp; View Score</button><div id="quizResultBox" style="margin-top:12px;"></div>`;
+      area.innerHTML = html;
+    }
+
+    const userQuizAnswers = {};
+    function selectQuizOpt(btn, qi, oi) {
+      userQuizAnswers[qi] = oi;
+      btn.parentElement.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function gradeQuiz(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      let score = 0;
+      item.quiz.forEach((q, qi) => {
+        if (userQuizAnswers[qi] === q.answer) score++;
+      });
+      document.getElementById("quizResultBox").innerHTML = `
+        <div style="background:#dcfce7;color:#166534;padding:12px;border-radius:10px;font-weight:700;">
+          Your Score: ${score} / ${item.quiz.length} (${Math.round((score/item.quiz.length)*100)}%)
+        </div>`;
+    }
+
+    // VIP Modal
+    function openVipModal() {
+      const body = document.getElementById("vipModalBody");
+      if (isVipUser) {
+        body.innerHTML = `<p style="margin-bottom:12px;">You are currently using <strong>VIP Ad-Free Mode</strong>.</p>
+          <button class="btn btn-outline" onclick="switchToFreeMode()">Switch Back to Free Ad-Supported Mode</button>`;
+      } else {
+        body.innerHTML = `
+          <p style="margin-bottom:10px;">Unlock all Paid Books, Past Papers, Quizzes, and enjoy an Ad-Free experience.</p>
+          <div style="background:var(--surface-2);padding:12px;border-radius:10px;margin-bottom:12px;white-space:pre-line;font-size:13.5px;">
+            <strong>Full VIP Fee: PKR ${state.vipFee}</strong>\n${state.paymentDetails}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="itemVipCode" class="input" placeholder="Enter VIP Unlock Code" />
+            <button class="btn btn-gold" onclick="verifyUnlockCode('FULL_VIP', ${state.vipFee})">Activate VIP</button>
+          </div>`;
+      }
+      openModal("vipModal");
+    }
+
+    function switchToFreeMode() {
+      isVipUser = false;
+      localStorage.setItem("aio_is_vip", "false");
+      updateUserModeUI();
+      closeModal("vipModal");
+      renderAll();
+    }
+
+    function updateUserModeUI() {
+      const badge = document.getElementById("userModeBadge");
+      const btn = document.getElementById("vipHeaderBtn");
+      if (isVipUser) {
+        badge.textContent = "VIP Ad-Free Active";
+        badge.classList.add("vip");
+        btn.textContent = "VIP Active";
+      } else {
+        badge.textContent = "Free Mode (Ad-Supported)";
+        badge.classList.remove("vip");
+        btn.textContent = "Upgrade to VIP (Ad-Free)";
+      }
+    }
+
+    // Settings
+    function savePaymentSettings() {
+      state.paymentDetails = document.getElementById("payDetailsInput").value.trim();
+      state.vipFee = Number(document.getElementById("vipFeeInput").value) || 500;
+      state.vipCode = document.getElementById("vipCodeInput").value.trim() || "VIP2026";
+      saveState(true);
+      alert("Payment & VIP settings saved!");
+    }
+
+    function resetRealCounters() {
+      if (!confirm("Reset all views, ad clicks, unlocks, and revenue to 0?")) return;
+      state.stats = { views: 0, adViews: 0, adClicks: 0, paidUnlocks: 0, revenuePkr: 0 };
+      state.items.forEach(i => i.views = 0);
+      state.ads.forEach(a => { a.impressions = 0; a.clicks = 0; });
+      saveState(true);
+      renderAdminStats();
+      renderAll();
+    }
+
+    function clearAllItems() {
+      if (!confirm("Remove all uploaded items from the portal?")) return;
+      state.items = [];
+      saveState(true);
+      renderManageItems();
+      renderAll();
+    }
+
+    // Rendering
+    function renderFilters() {
+      const upAgency = document.getElementById("upAgency");
+      upAgency.innerHTML = AGENCIES.filter(a => a !== "All").map(a => `<option value="${a}">${a}</option>`).join("");
+
+      document.getElementById("agencyChips").innerHTML = AGENCIES.map(a =>
+        `<button class="chip ${selectedAgency === a ? "active" : ""}" onclick="selectAgency('${a}')">${a}</button>`
+      ).join("");
+
+      document.getElementById("typeChips").innerHTML = BLOCK_TYPES.map(t =>
+        `<button class="chip ${selectedType === t ? "active" : ""}" onclick="selectType('${t}')">${t}</button>`
+      ).join("");
+    }
+
+    function selectAgency(a) { selectedAgency = a; renderFilters(); renderGrid(); }
+    function selectType(t) { selectedType = t; renderFilters(); renderGrid(); }
+    function resetFilters() {
+      selectedAgency = "All";
+      selectedType = "All";
+      document.getElementById("searchInput").value = "";
+      renderFilters();
+      renderGrid();
+    }
+
+    function renderTopAd() {
+      const box = document.getElementById("topAdContainer");
+      if (isVipUser) { box.innerHTML = ""; return; }
+
+      if (state.adsensePubId && state.adsensePubId.startsWith("ca-pub-") && state.adsenseSlotId) {
+        box.innerHTML = `
+          <div class="ad-slot" style="display:block;">
+            <div style="margin-bottom:6px;"><span class="ad-tag">Advertisement</span></div>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="${state.adsensePubId}"
+                 data-ad-slot="${state.adsenseSlotId}"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+          </div>`;
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        return;
+      }
+
+      const topAd = state.ads.find(a => a.active && a.placement === "top");
+      if (!topAd) { box.innerHTML = ""; return; }
+      box.innerHTML = `
+        <div class="ad-slot">
+          <div>
+            <span class="ad-tag">Sponsored</span>
+            <strong style="margin-left:6px;">${topAd.title}</strong> — <span>${topAd.desc}</span>
+          </div>
+          <a href="${topAd.url}" target="_blank" class="btn btn-primary btn-sm" onclick="trackAdClick('${topAd.id}')">Open Offer</a>
+        </div>`;
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("gridContainer");
+
+      const filtered = state.items.filter(item => {
+        const isGeneralItem = item.isGeneral || item.type === "Books" || item.type === "Notes";
+        const agencyMatch = (selectedAgency === "All") || isGeneralItem || (item.agency === selectedAgency);
+        const typeMatch = (selectedType === "All") || (item.type === selectedType);
+        const textMatch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          (item.summary || "").toLowerCase().includes(q) ||
+          (item.agency || "").toLowerCase().includes(q) ||
+          (item.type || "").toLowerCase().includes(q);
+        return agencyMatch && typeMatch && textMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <h3>No Materials Found in This Filter</h3>
+          <p>Try resetting filters or upload new Job Ads, Books, Notes, PDFs, Past Papers, or Quizzes from the Owner Admin Panel.</p>
+        </div>`;
+        return;
+      }
+
+      const gridAds = !isVipUser ? state.ads.filter(a => a.active && a.placement === "grid") : [];
+      let cardsHtml = "";
+
+      filtered.forEach((item, index) => {
+        const isGeneralItem = item.isGeneral || item.type === "Books" || item.type === "Notes";
+        const accessBadge = item.monetization === "both"
+          ? `<span class="badge access-both">Ad or Paid</span>`
+          : item.monetization === "ad"
+            ? `<span class="badge access-ad">Free (Ad)</span>`
+            : `<span class="badge access-paid">Paid PKR ${item.price}</span>`;
+
+        const thumbHtml = (item.file && item.file.mime.startsWith("image/"))
+          ? `<img src="${item.file.dataUrl}" alt="${item.title}" class="card-thumb" />`
+          : "";
+
+        cardsHtml += `
+          <article class="card">
+            <div>
+              <div class="card-top" style="margin-bottom:8px;">
+                <span class="badge">${item.type}</span>
+                <span class="badge ${isGeneralItem ? "general" : ""}">${isGeneralItem ? "General (All Tests)" : item.agency}</span>
+                ${accessBadge}
+              </div>
+              ${thumbHtml}
+              <h3 style="margin:8px 0 6px;">${item.title}</h3>
+              <p>${item.summary || (item.file ? "Attached file: " + item.file.name : "Click below to view or download.")}</p>
+            </div>
+            <div>
+              <div class="card-meta" style="margin-bottom:10px;">
+                <span>Views: ${item.views || 0}</span>
+                <span>${item.createdAt || ""}</span>
+              </div>
+              <button class="btn btn-primary" style="width:100%;" onclick="openItem('${item.id}')">
+                ${item.type === "Quiz" ? "Start Quiz" : "Open / Download"}
+              </button>
+            </div>
+          </article>
+        `;
+
+        if (gridAds.length > 0 && (index + 1) % 3 === 0) {
+          const ad = gridAds[Math.floor(index / 3) % gridAds.length];
+          cardsHtml += `
+            <article class="card" style="border-style:dashed;background:var(--surface-2);">
+              <div>
+                <div class="card-top" style="margin-bottom:8px;"><span class="ad-tag">Sponsored Ad</span></div>
+                <h3>${ad.title}</h3>
+                <p style="margin-top:6px;">${ad.desc}</p>
+              </div>
+              <a href="${ad.url}" target="_blank" class="btn btn-accent" onclick="trackAdClick('${ad.id}')">Learn More</a>
+            </article>
+          `;
+        }
+      });
+
+      grid.innerHTML = cardsHtml;
+    }
+
+    function renderAdminStats() {
+      document.getElementById("adminStats").innerHTML = `
+        <div class="stat-box"><small>Total Material Views</small><strong>${state.stats.views || 0}</strong></div>
+        <div class="stat-box"><small>Ad Views / Clicks</small><strong>${state.stats.adViews || 0} / ${state.stats.adClicks || 0}</strong></div>
+        <div class="stat-box"><small>Paid Unlocks</small><strong>${state.stats.paidUnlocks || 0}</strong></div>
+        <div class="stat-box"><small>Recorded Earnings (PKR)</small><strong>${state.stats.revenuePkr || 0}</strong></div>
+      `;
+    }
+
+    function renderManageItems() {
+      const box = document.getElementById("manageItemsList");
+      if (state.items.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);">No items uploaded yet.</p>`;
+        return;
+      }
+      box.innerHTML = state.items.map(i => `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+          <div>
+            <strong>${i.title}</strong>
+            <div style="font-size:12px;color:var(--muted);">${i.type} • ${i.agency} • Mode: ${i.monetization.toUpperCase()} • Views: ${i.views || 0}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteItem('${i.id}')">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function renderAdsList() {
+      const box = document.getElementById("adsList");
+      if (state.ads.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);">No ad campaigns created yet.</p>`;
+        return;
+      }
+      box.innerHTML = state.ads.map(a => `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+          <div>
+            <strong>${a.title}</strong> (${a.active ? "Active" : "Paused"})
+            <div style="font-size:12px;color:var(--muted);">Placement: ${a.placement} • Clicks: ${a.clicks || 0}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleAd('${a.id}')">${a.active ? "Pause" : "Resume"}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteAd('${a.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function renderAll() {
+      updateUserModeUI();
+      renderFilters();
+      renderTopAd();
+      renderGrid();
+    }
+
+    // Boot
+    injectAdsenseScriptIfConfigured();
+    renderAll();
+    if (state.firebaseUrl) {
+      pullFromCloud(false);
+    }
+  </script>
+</body>
+</html>
